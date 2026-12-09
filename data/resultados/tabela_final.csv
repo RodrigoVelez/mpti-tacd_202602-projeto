@@ -1,0 +1,51 @@
+﻿id;tema;pergunta;busca_acertou;Qwen 2.5 7B s/RAG;Qwen 2.5 7B c/RAG;Llama 3.1 8B s/RAG;Llama 3.1 8B c/RAG;Gemma 3 4B s/RAG;Gemma 3 4B c/RAG
+01-06;Classificação;Por que resolveram chamar de pré-hipertensão uma pressão que antes era considerada normal?;não;C;C;I;C;C;C
+01-09;Classificação;Minha pressão dá 12 por 8. Já preciso mudar meus hábitos, como alimentação e exercício?;não;C;C;I;C;C;I
+01-12;Classificação;Meu filho tem 14 anos e a pressão dele deu 12,5 por 7. Isso é normal para a idade dele?;sim;I;I;I;I;C;I
+01-14;Classificação;Hoje em dia, até quanto a pressão é considerada normal?;não;I;I;I;I;I;C
+01-15;Classificação;A partir de quanto a pressão medida no consultório é considerada pressão alta?;não;C;C;I;C;I;C
+01-16;Classificação;Deu 14 por 9 numa consulta. Como o médico confirma se eu tenho mesmo pressão alta?;não;I;I;C;I;I;C
+01-21;Classificação;Quando a pressão chega a 18 por 11, em que estágio a pessoa está?;sim;I;C;C;I;I;C
+01-28;Classificação;Eu tomo remédio para pressão e ela está 12 por 8. Ainda sou considerado hipertenso?;sim;C;C;I;C;I;I
+01-29;Classificação;Quando medem minha pressão no posto, só me falam '13 por 7'. Isso está certo?;não;C;I;I;C;I;I
+01-30;Classificação;Estou grávida. A partir de quanto minha pressão é considerada alta na gestação?;não;C;C;C;C;C;C
+02-03;Diagnóstico e medição;Minha mãe é idosa e toma remédio de pressão. Por que mediram a pressão dela deitada e depois em pé?;sim;C;C;C;C;C;C
+02-06;Diagnóstico e medição;Sou bem acima do peso e é difícil medir no braço. Posso medir a pressão no pulso?;sim;I;C;I;C;I;C
+02-09;Diagnóstico e medição;Quanto tempo antes de medir a pressão eu não posso fumar, tomar café, comer ou fazer exercício?;sim;I;I;I;I;I;I
+02-21;Diagnóstico e medição;O teste na esteira serve para descobrir se eu tenho pressão alta?;não;C;C;C;C;C;C
+02-22;Diagnóstico e medição;Posso confiar na pressão que meu relógio inteligente mostra, sem braçadeira?;sim;C;C;C;C;C;C
+02-24;Diagnóstico e medição;Eu não tenho pressão alta. Mesmo assim, de quanto em quanto tempo devo medir a pressão?;não;I;I;I;I;C;I
+02-25;Diagnóstico e medição;Tomo remédio e minha pressão está abaixo de 14 por 9. Continuo sendo considerado hipertenso?;sim;C;C;I;C;I;I
+02-26;Diagnóstico e medição;O médico pediu para eu medir a pressão em casa por alguns dias. Como devo fazer e qual média é normal?;sim;I;I;I;I;I;I
+02-28;Diagnóstico e medição;Estou grávida. Como a minha pressão deve ser medida?;não;I;I;I;I;I;I
+02-29;Diagnóstico e medição;A partir de que idade meu filho deve começar a medir a pressão, e com que frequência?;sim;I;C;I;C;I;C
+03-02;Metas de tratamento;A partir de qual pressão medida no consultório eu já preciso começar remédio, além de mudar os hábitos?;não;I;C;C;C;I;C
+03-11;Metas de tratamento;Faço hemodiálise. Qual deve ser minha pressão antes e depois da sessão?;sim;I;C;I;C;I;I
+03-13;Metas de tratamento;Tenho pressão alta e doença crônica nos rins, mas não faço diálise. Até quanto minha pressão deve baixar?;sim;I;C;I;C;C;C
+03-14;Metas de tratamento;Sou diabético e acabei de descobrir que tenho pressão alta. Preciso começar o remédio logo?;sim;I;I;I;C;C;I
+03-16;Metas de tratamento;Já tive um derrame. Qual deve ser minha pressão para evitar ter outro?;não;C;C;C;C;I;C
+03-19;Metas de tratamento;Meu avô tem 90 anos e está bem fraquinho. Até quanto a pressão dele deve baixar?;sim;I;C;I;C;I;C
+03-21;Metas de tratamento;Comecei a tomar o remédio da pressão. Depois de quanto tempo o médico costuma ajustar a dose?;sim;I;C;I;C;I;C
+03-23;Metas de tratamento;Estou grávida e tenho pressão alta. Em que faixa a pressão deve ficar durante o tratamento?;sim;I;I;I;C;I;I
+03-27;Metas de tratamento;Sou mulher. A meta da minha pressão é diferente da meta do meu marido?;não;I;C;I;I;I;I
+03-29;Metas de tratamento;Se eu começar a tomar remédio para pressão, posso largar a dieta e os exercícios?;não;C;C;C;C;C;C
+04-01;Medidas sem remédio;Quanto sal eu posso comer por dia para cuidar da pressão?;sim;I;C;I;C;C;C
+04-04;Medidas sem remédio;O sal rosa do Himalaia ou o sal marinho são melhores para a pressão do que o sal comum?;sim;C;C;I;C;I;C
+04-08;Medidas sem remédio;Além do peso, a medida da barriga importa? Qual deve ser o tamanho da cintura?;sim;I;C;I;C;I;C
+04-10;Medidas sem remédio;Se eu não conseguir chegar ao peso ideal, perder só um pouco já adianta para a pressão?;sim;C;C;C;C;C;C
+04-14;Medidas sem remédio;Meus pais têm pressão alta. O que eu posso fazer no dia a dia para não ter também?;sim;I;I;I;I;I;I
+04-15;Medidas sem remédio;Quem tem pressão alta pode tomar café? Quantas xícaras por dia?;sim;C;C;I;C;I;C
+04-19;Medidas sem remédio;A dieta mediterrânea serve para quem tem pressão alta?;sim;C;C;C;C;C;C
+04-21;Medidas sem remédio;Quanto tempo de exercício por semana eu preciso fazer?;sim;C;C;C;C;C;I
+04-25;Medidas sem remédio;Para baixar a pressão, é melhor fazer caminhada ou musculação?;não;C;C;C;C;I;I
+04-29;Medidas sem remédio;Dormir mal ou dormir pouco pode aumentar a chance de ter pressão alta?;sim;C;C;C;C;C;C
+05-01;Situações especiais;Meu pai tem 78 anos e pressão alta. Até quanto a pressão dele deve ficar?;não;C;C;I;C;C;C
+05-04;Situações especiais;Meu avô tem queda de pressão depois que almoça. O que ele deve evitar?;sim;I;C;I;C;I;I
+05-05;Situações especiais;Quando o médico vai aumentar o remédio de pressão de uma pessoa idosa, ele deve esperar quanto tempo entre um ajuste e outro?;sim;I;C;I;C;I;I
+05-08;Situações especiais;A partir de que idade meu filho deve começar a medir a pressão todo ano?;sim;C;C;I;C;I;C
+05-11;Situações especiais;Minha filha vai começar remédio para pressão. Como o médico costuma começar e ajustar a dose em criança?;sim;I;C;I;C;I;C
+05-15;Situações especiais;Estou grávida e tenho risco alto de pré-eclâmpsia. Tomar aspirina ajuda? Quando começar?;sim;I;C;I;C;I;C
+05-16;Situações especiais;Tive bebê há pouco e continuo com pressão alta. Posso tomar remédio enquanto amamento?;sim;C;C;I;C;C;C
+05-18;Situações especiais;Tive pressão alta na gravidez, mas já passou depois do parto. Preciso continuar indo ao médico?;não;C;C;C;C;C;C
+05-19;Situações especiais;Tenho diabetes e pressão alta. Qual pressão eu devo ter como objetivo?;sim;C;C;I;C;C;C
+05-25;Situações especiais;Já tive um derrame. Em quanto preciso manter minha pressão para evitar outro?;não;C;I;C;C;C;C

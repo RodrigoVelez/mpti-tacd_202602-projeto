@@ -38,7 +38,7 @@ flowchart LR
         R1 --> R2 --> R3
     end
 
-    A["Etapa 5. Avaliação<br/>Recall@4, tríade RAG,<br/>correção, kappa, McNemar"]
+    A["Etapa 5. Avaliação<br/>Recall@4, tríade RAG,<br/>correção, McNemar"]
 
     PDF --> Q1
     PDF --> R1
@@ -235,6 +235,58 @@ data/perguntas/
 - Os metadados de cada execução registram o hash SHA-256 do PDF, o prompt completo, o modelo que respondeu, os identificadores das requisições, o consumo de tokens e o custo
 - A geração por LLM não é determinística (o Claude Opus 5.5 não aceita o parâmetro temperature). Por isso o conjunto gerado e validado é publicado como artefato da pesquisa, e qualquer pessoa pode conferi-lo no PDF com a opção `--verificar`
 
+## Notebook da pipeline
+
+O experimento (trechos, embeddings, busca, respostas com e sem RAG, juiz e métricas) está em
+[src/pipeline_projeto.ipynb](src/pipeline_projeto.ipynb). O mesmo notebook roda no computador e no Google Colab
+e descobre sozinho em qual dos dois está. No computador, os dados ficam na pasta `data/` do projeto; no Colab,
+em `/content/data`.
+
+Quem roda escolhe só o valor de `RODAR_MODELOS`, na célula 1.2:
+
+| `RODAR_MODELOS` | O que acontece |
+| --- | --- |
+| `False` (padrão) | Não chama nenhum modelo. Lê os resultados gravados em `data/rag/` e `data/resultados/` e refaz métricas, tabelas e gráficos. |
+| `True` | Chama os modelos locais (Ollama) e o juiz (API da OpenAI) para gerar só o que ainda falta em `data/`. O que já está gravado é reaproveitado, e uma execução interrompida continua de onde parou. |
+
+### No computador
+
+1. Ollama aberto, com os modelos baixados (ver seção "Ollama").
+2. Abrir `src/pipeline_projeto.ipynb` no VS Code, escolher o ambiente `.venv` do projeto como kernel, mudar `RODAR_MODELOS` para `True` (célula 1.2) e executar as células em ordem.
+3. Os arquivos de entrada já estão em `data/`.
+
+### No Google Colab
+
+O Colab começa vazio, sem os arquivos do projeto. Quem for executar recebe os arquivos de dados e os envia
+para o Colab antes de rodar:
+
+1. Abrir o notebook no Colab (*Arquivo > Fazer upload de notebook*).
+2. No painel *Arquivos* (ícone de pasta, à esquerda), criar a pasta `data` dentro de `/content` e enviar os
+   arquivos abaixo, mantendo as subpastas.
+3. Executar as células em ordem. A célula 1.3 confere se os arquivos de entrada estão no lugar e avisa o que falta.
+
+Arquivos de entrada (sempre necessários):
+
+```
+/content/data/
+├── perguntas/perguntas_selecionadas.json      as 50 perguntas, resposta literal e evidências
+└── processado/diretriz_2025_estrutura.jsonl   texto numerado da diretriz
+```
+
+Arquivos de resultado (necessários com `RODAR_MODELOS = False`, gerados pela execução no computador):
+
+```
+/content/data/
+├── rag/          trechos e vetores
+└── resultados/   respostas dos modelos, avaliações do juiz e métricas
+```
+
+Para refazer o experimento do zero no Colab, mudar `RODAR_MODELOS` para `True` e usar um ambiente com GPU;
+o notebook instala o Ollama e baixa os modelos (cerca de 15 GB, vários minutos por sessão). Os resultados
+oficiais são os da execução no computador; outra máquina pode gerar respostas um pouco diferentes.
+
+A forma de disponibilizar os dados publicamente (repositório, DOI etc.) será definida se o trabalho for publicado.
+
 ## Ollama (modelos locais)
 
 O Ollama é um programa que baixa modelos de linguagem e os deixa rodando como um serviço local. O script em Python não carrega o modelo: ele envia o texto ao Ollama e recebe a resposta, como uma API, mas tudo roda no computador, sem internet e sem custo. Os modelos do Ollama são versões comprimidas (quantizadas), o que permite rodar um modelo de 7 bilhões de parâmetros num notebook. O artigo deve informar o nome exato e a quantização de cada modelo.
@@ -249,7 +301,8 @@ Modelos usados no projeto:
 | `llama3.1:8b` | Modelo avaliado 2: faz o mesmo, para comparação | Local, via Ollama |
 | `gemma3:4b` | Modelo avaliado 3: faz o mesmo, versão menor | Local, via Ollama |
 | `bge-m3` | Gera os vetores (embeddings) dos trechos da diretriz e das perguntas | Local, via Ollama |
-| `claude-opus-5-5` | Gerou as perguntas (etapa 0) e será o juiz das respostas | Nuvem, via API da Anthropic (com custo) |
+| `claude-opus-5-5` | Gerou as perguntas (etapa 0) | Nuvem, via API da Anthropic (com custo) |
+| GPT da OpenAI (modelo a definir) | Juiz das respostas (LLM-as-a-Judge) | Nuvem, via API da OpenAI (chave `OPENAI_API_KEY` no `.env`, com custo) |
 
 ### Instalação (macOS)
 
@@ -300,14 +353,16 @@ rm -rf ~/.ollama        # apaga os modelos baixados
 
 ## Estrutura de pastas
 
-- `src/`: script principal e `requirements.txt`
+- `src/`: script de geração das perguntas, notebook da pipeline (`pipeline_projeto.ipynb`) e `requirements.txt`
 - `src/geracao_perguntas/`: uma etapa do processo de geração das perguntas por arquivo
 - `docs/Projeto/`: proposta, orientações e cronograma da disciplina
 - `docs/Diretriz/`: diretrizes de hipertensão de 2020 e 2025 (PDF)
 - `docs/Artigo LaTex/`: artigo no modelo da SBC
 - `docs/Modelos de Artigo curto/`: artigos de referência
 - `data/processado/`: texto numerado e estrutura da diretriz (títulos, parágrafos e tabelas)
-- `data/perguntas/`: perguntas geradas, uma pasta por tema
+- `data/perguntas/`: perguntas geradas, uma pasta por tema; `selecao.json` (ids escolhidos) e `perguntas_selecionadas.json` (as 50 perguntas usadas no experimento)
+- `data/rag/`: trechos da diretriz e vetores (gerados pelo notebook)
+- `data/resultados/`: respostas, avaliações do juiz e métricas (gerados pelo notebook)
 
 ## Andamento
 

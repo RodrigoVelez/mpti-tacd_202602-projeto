@@ -1,0 +1,8 @@
+{
+  "modelo": "bge-m3",
+  "top_k": 4,
+  "hash_trechos": "4f615d721206c07aa57bf7300884bd7edf5c94009827b9c63016dcfe9da4c7b5",
+  "hash_perguntas": "860b11bbcb48d8b6ddafbdbb76ed87649f20ad43a550a3221356d6d2c328fe8e",
+  "gerado_em": "2026-12-06 18:27:56",
+  "duracao_segundos": 2.3
+}

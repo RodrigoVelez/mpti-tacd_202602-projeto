@@ -1,0 +1,4 @@
+﻿modelo;acuracia_s_rag;acuracia_c_rag;ganho;erros_c_rag;erros_de_busca;erros_de_geracao;latencia_media_s_rag_seg;latencia_media_c_rag_seg
+Qwen 2.5 7B;0.5;0.76;0.26;12;6;6;3.0;6.6
+Llama 3.1 8B;0.32;0.8;0.4800000000000001;10;5;5;4.5;7.7
+Gemma 3 4B;0.42;0.64;0.22000000000000003;18;6;12;3.3;5.8

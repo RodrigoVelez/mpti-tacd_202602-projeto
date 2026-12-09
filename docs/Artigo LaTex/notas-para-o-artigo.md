@@ -9,7 +9,7 @@ Cada item diz de onde veio e quando.
 ### Escolha dos LLMs (26 e 27/11/2026)
 
 Decisão: **três modelos avaliados** — Qwen 2.5 7B, Llama 3.1 8B e Gemma 3 4B — mais o bge-m3
-(embeddings) e o Claude Opus 5.5 (geração das perguntas e juiz). O Llama 3.1 8B foi incluído em
+(embeddings), o Claude Opus 5.5 (geração das perguntas) e um modelo GPT da OpenAI (juiz). O Llama 3.1 8B foi incluído em
 27/11 porque passa em todos os critérios e é o modelo pequeno mais usado na literatura; sem ele,
 a pergunta "por que não o Llama?" ficaria sem resposta. Total: 3 modelos × 2 condições × 50
 perguntas = 300 respostas e 300 avaliações do juiz.
@@ -87,6 +87,91 @@ cada modelo usado (`ollama show <modelo>`).
   Models on Clinical Guideline Questions. Diagnostics, 2026.
   https://consensus.app/papers/details/w:b0f38f30-e11b-4d4b-a9c1-df643e29c45b/
 - VACH, M. et al. Clinical Neuroradiology, 2025. (já levantado na Tarefa 6)
+
+### Ambiente e versões dos modelos (05/12/2026)
+
+Ollama 0.40.21 (aplicativo do site, macOS), MacBook Air 13" (Apple M5, 16 GB). Saída de `ollama list`:
+
+| Modelo (tag Ollama) | ID | Tamanho |
+| --- | --- | --- |
+| qwen2.5:7b | 845dbda0ea48 | 4,7 GB |
+| llama3.1:8b | 46e0c10c039e | 4,9 GB |
+| gemma3:4b | 68ceab7e468a | 3,4 GB (inclui ~850 MB do módulo de imagem, não usado) |
+| bge-m3:latest | 790764642607 | 1,2 GB |
+
+Detalhes (`ollama show`):
+
+| Modelo | Arquitetura | Parâmetros | Contexto máximo | Quantização | Licença | Prompt de sistema padrão |
+| --- | --- | --- | --- | --- | --- | --- |
+| qwen2.5:7b | qwen2 | 7,6B | 32.768 tokens | Q4_K_M | Apache 2.0 | "You are Qwen, created by Alibaba Cloud. You are a helpful assistant." |
+| llama3.1:8b | llama | 8,0B | 131.072 tokens | Q4_K_M | Llama 3.1 Community (lançado em 23/07/2024) | Nenhum |
+| gemma3:4b | gemma3 | 3,9B (+ módulo de imagem CLIP de 420M, não usado) | 131.072 tokens | Q4_K_M | Gemma Terms of Use | Nenhum; vem com temperature 1, top_k 64, top_p 0,95 (sobrescrever) |
+| bge-m3:latest | bert | 567M | 8.192 tokens | F16 (sem compressão) | MIT | — (só gera embeddings; vetor de 1.024 dimensões) |
+
+Atenção: o Gemma vem com parâmetros de geração próprios (temperature 1). O script deve fixar temperature 0 (e os demais parâmetros) em todas as chamadas, para os três modelos.
+
+### Prompt de sistema único (05/12/2026)
+
+Decisão: os três modelos avaliados recebem **o mesmo prompt de sistema, escrito pelo pesquisador**,
+que substitui o prompt padrão de cada modelo (o Qwen, por exemplo, vem com "You are Qwen, created by
+Alibaba Cloud. You are a helpful assistant."). Objetivo: comparação justa entre os modelos. O texto
+exato do prompt (sem RAG e com RAG) deve aparecer no artigo, como pede a diretriz da disciplina.
+
+### Padronização dos modelos para evitar viés (05/12/2026)
+
+Os três modelos vêm do Ollama com configurações padrão diferentes. Para que a comparação meça só o
+modelo e o RAG, e não diferenças de configuração, todos rodam com os mesmos ajustes:
+
+| Item | Qwen 2.5 7B (padrão) | Llama 3.1 8B (padrão) | Gemma 3 4B (padrão) | Usado no experimento (todos) |
+| --- | --- | --- | --- | --- |
+| Prompt de sistema | "You are Qwen, created by Alibaba Cloud. You are a helpful assistant." | Nenhum | Nenhum | O mesmo texto, escrito pelo pesquisador (sem RAG e com RAG) |
+| Temperatura | padrão do Ollama | padrão do Ollama | 1 | 0 |
+| top_k / top_p | padrão do Ollama | padrão do Ollama | 64 / 0,95 | fixados iguais para todos (irrelevantes com temperatura 0) |
+| Semente (seed) | aleatória | aleatória | aleatória | fixa (mesmo valor) |
+| Janela de contexto usada (num_ctx) | padrão do Ollama | padrão do Ollama | padrão do Ollama | 8.192 tokens |
+| Limite de tokens da resposta (num_predict) | padrão | padrão | padrão | mesmo limite para todos |
+| Quantização | Q4_K_M | Q4_K_M | Q4_K_M | Q4_K_M (não alterada; já igual) |
+| Uso de imagem | — | — | módulo de visão disponível | não usado (só texto) |
+
+Também iguais para todos: as mesmas 50 perguntas, o mesmo prompt de usuário (zero-shot, sem exemplos),
+na condição com RAG os mesmos 4 trechos recuperados pelo mesmo modelo de embeddings (bge-m3), o mesmo
+computador (MacBook Air M5, 16 GB) e a mesma versão do Ollama (0.40.21).
+
+Rascunho de texto para a Metodologia:
+"Para evitar que diferenças de configuração interferissem na comparação, os três modelos foram
+executados com parâmetros idênticos: o prompt de sistema padrão de cada modelo foi substituído por um
+mesmo prompt, a temperatura foi fixada em 0 (o Gemma 3 vem configurado com temperatura 1), a semente
+foi fixada e a janela de contexto foi definida em 8.192 tokens. Todos usam a mesma quantização
+(Q4_K_M), as mesmas perguntas e, na condição com RAG, os mesmos trechos recuperados."
+
+O script deve registrar esses parâmetros nos metadados de cada execução (reprodutibilidade).
+
+### Juiz: GPT da OpenAI no lugar do Claude Opus (05/12/2026)
+
+Decisão do orientador: o juiz não pode ser o Claude Opus 5.5, que gerou as perguntas. Um LLM-juiz
+tende a favorecer textos parecidos com os que ele próprio produz (autopreferência; ZHENG et al., 2023).
+
+Primeiro se pensou no Google Gemini, mas o Gemma 3 4B, um dos modelos avaliados, também é do Google.
+Por isso o juiz é um modelo GPT da OpenAI, empresa que não fez as perguntas (Anthropic) nem nenhum
+dos modelos avaliados (Alibaba, Meta e Google). Isso também resolve uma limitação listada na proposta
+(Tarefa 6), que dizia que o mesmo modelo gerava as perguntas e julgava as respostas.
+
+Pendente: nome exato e versão do modelo GPT, parâmetros (temperatura) e custo. O modelo será escolhido
+na etapa do juiz.
+
+### Busca: Recall@4 e teste das tabelas de recomendação (06/12/2026)
+
+- Recall@4 nas 50 perguntas de teste: 64% (32 de 50). Por tema: 01 30%, 02 70%, 03 60%, 04 90%, 05 70%.
+  Quando acerta, o gabarito vem em 1º lugar em 14 perguntas, 2º em 11, 3º em 6 e 4º em 1.
+- Parte dos erros não são erros: a busca traz outro trecho que também responde (ex.: 01-14 e 05-01),
+  porque a diretriz repete informações (o capítulo 14 resume os anteriores). O Recall@4 subestima a busca.
+- Erros reais: tabelas de recomendação genéricas e a Figura 3.1 aparecem em muitas buscas e tomam vagas.
+- Experimento (feito num notebook à parte, já apagado): quebrar as tabelas de recomendação em uma linha por
+  trecho. Avaliado em 95 perguntas de validação (as geradas que não entraram no teste), com acerto de tabela
+  exigindo a linha certa. Resultado: versão atual 47%, versão com tabelas quebradas 45% (McNemar exato
+  p = 0,79). Decisão: manter a versão atual. O teste das 50 perguntas não foi usado na decisão.
+- A diferença entre 47% (validação) e 64% (teste) mostra que o Recall@4 varia bastante com as perguntas.
+- Trabalhos futuros: busca híbrida com BM25 (melhor que bge-m3 em VACH et al., 2025).
 
 ### Armazenamento e busca dos vetores (26/11/2026)
 
