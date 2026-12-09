@@ -27,8 +27,8 @@
 
 \sloppy
 
-\title{Perguntas e respostas sobre a Diretriz Brasileira de Hipertensão
-  Arterial 2025: o impacto do RAG em modelos de linguagem abertos}
+\title{Avaliação do Efeito do RAG em Modelos de Linguagem Abertos ao Responder
+  Dúvidas sobre Hipertensão com Base na Diretriz Brasileira de 2025}
 
 \author{Rodrigo de Queiroz Gonçalves Velez\inst{1}, Damires Souza\inst{1}, Alex Cunha\inst{1}}
 
@@ -41,64 +41,123 @@
 
 \maketitle
 
-% O modelo SBC pede o abstract (inglês) e o resumo (português), até 10 linhas cada,
-% na primeira página: problema, objetivo, método, principais resultados e contribuição.
+% ---------------------------------------------------------------------
+% COMO USAR ESTE ROTEIRO
+% Cada \pendente{...} diz o que escrever naquele parágrafo (§). Escreva o seu
+% texto no lugar dele. Os números entre parênteses são os resultados do notebook.
+% Orçamento de espaço (6 páginas): Introdução 0,75 | Relacionados 0,5 |
+% Metodologia 2 | Resultados 2,25 (com figuras) | Considerações 0,5.
+% ---------------------------------------------------------------------
+
+% Abstract e resumo: até 10 linhas cada, na primeira página. Escreva o resumo
+% primeiro e traduza para o abstract no fim, quando o texto estiver fechado.
 \begin{abstract}
-  \pendente{Abstract in English (up to 10 lines).}
+  \pendente{Tradução do resumo para o inglês.}
 \end{abstract}
 
 \begin{resumo}
-  \pendente{Resumo em português (até 10 linhas): problema, objetivo, método,
-  principais resultados e contribuição.}
+  \pendente{1 frase: o problema (diretriz nova, LLMs treinados antes dela).
+  1 frase: o objetivo. 1--2 frases: o método (50 perguntas leigas validadas,
+  3 LLMs locais, sem e com RAG, juiz GPT-5.5). 1--2 frases: os resultados com
+  números (acurácia de cada modelo sem e com RAG). 1 frase: a principal conclusão.}
 \end{resumo}
 
 % =====================================================================
 \section{Introdução}
 \label{sec:introducao}
-% Diretriz da disciplina: (a) motivação, (b) definição do problema em duas ou três
-% frases ou como pergunta, (c) proposta de solução.
 
-\pendente{Motivação: hipertensão no Brasil \cite{malta2018}; a Diretriz 2025
-\cite{brandao2025} substituiu a de 2020 \cite{barroso2021} e mudou a classificação;
-leigos usam LLMs para tirar dúvidas, mas o conhecimento deles fica congelado no treinamento.}
+\pendente{§1 Motivação. A hipertensão no Brasil (prevalência em
+\cite{malta2018}). A Diretriz 2025 \cite{brandao2025} substituiu a de 2020
+\cite{barroso2021} e mudou a classificação: o ``12 por 8'' deixou de ser normal.}
 
-\pendente{Problema: perguntas de pesquisa P1, P2 e P3.}
+\pendente{§2 O risco. Leigos usam LLMs para tirar dúvidas de saúde. O
+conhecimento do modelo para na data do treinamento: ele pode responder pelo
+critério antigo ou inventar. Cite \cite{aguzzi2025}, que estudou chatbots
+com LLMs para hipertensos.}
 
-\pendente{Proposta: RAG sobre a Diretriz 2025 com três LLMs abertos e locais.}
+\pendente{§3 O problema, em duas ou três frases ou como pergunta: quanto o RAG
+sobre a Diretriz 2025 melhora as respostas de LLMs abertos e pequenos a
+perguntas de leigos? Liste P1, P2 e P3 (estão na visão geral do notebook).}
+
+\pendente{§4 Objetivo e proposta. O objetivo geral em uma frase. O que foi
+feito: 50 perguntas validadas por especialista, três modelos rodando no
+computador local, sem e com RAG, avaliados por um LLM-juiz. Feche com as
+contribuições (o conjunto de perguntas, o pipeline reproduzível e a análise de
+onde o RAG erra).}
 
 % =====================================================================
 \section{Trabalhos Relacionados}
 \label{sec:relacionados}
-% Diretriz: alguns trabalhos associados e o diferencial deste.
+% Lembrete: \cite{aguzzi2025} já vira [Aguzzi et al. 2025]. Escreva
+% "Em \cite{aguzzi2025}, ..." e não "Aguzzi et al. \cite{aguzzi2025}".
 
-% O estilo SBC já escreve o autor na citação: \cite{aguzzi2025} vira [Aguzzi et al. 2025].
-% Por isso, escreva "Em \cite{aguzzi2025}, ..." e não "Aguzzi et al. \cite{aguzzi2025}".
-\pendente{\cite{kresevic2024}; \cite{aguzzi2025}; \cite{vach2025}; \cite{vollmer2026};
-diferencial: diretriz brasileira de 2025, perguntas leigas em português, modelos locais.}
+\pendente{§1 O que é RAG, em duas frases \cite{lewis2020}.}
+
+\pendente{§2 RAG em diretrizes clínicas: \cite{kresevic2024} (hepatite C; use
+os números da proposta da Tarefa 6) e \cite{vach2025} (diretriz alemã; a busca
+por palavras venceu a busca por vetores, e a maior parte dos erros veio da
+recuperação).}
+
+\pendente{§3 O trabalho mais próximo: \cite{aguzzi2025}. Hipertensão, modelos
+pequenos e abertos rodando no computador local, em italiano. O maior ganho foi do Gemma 3.
+Acrescente \cite{vollmer2026}: o ganho do RAG se concentra nos modelos mais fracos.}
+
+\pendente{§4 O diferencial deste trabalho: diretriz brasileira publicada depois
+do treinamento dos modelos, perguntas de leigos em português e separação entre
+erro de busca e erro de geração.}
 
 % =====================================================================
 \section{Metodologia}
 \label{sec:metodologia}
-% Diretriz: fontes de dados, escolha dos LLMs, estratégia de uso (prompts e RAG),
-% arquitetura, baseline, métricas e protocolo do LLM-juiz.
+
+\pendente{§1 Visão geral em duas ou três frases. Apresente as etapas na ordem:
+(1) conjunto de teste, (2) divisão da diretriz em trechos e indexação,
+(3) respostas sem RAG, (4) respostas com RAG, (5) avaliação pelo juiz e
+análise. A diretriz da disciplina pede uma figura da arquitetura, com o texto
+explicando a figura.}
+
+% Figura da arquitetura: posso gerar uma figura com as etapas, se quiser.
+% \begin{figure}[ht]
+% \centering
+% \includegraphics[width=\textwidth]{fig0_arquitetura.png}
+% \caption{...}
+% \label{fig:arquitetura}
+% \end{figure}
 
 \subsection{Dados e conjunto de teste}
-\pendente{Diretriz 2025 (154 páginas; corpo usado: páginas 23 a 134). 50 perguntas
-leigas (10 por tema) geradas por LLM com resposta literal da diretriz e validadas por
-especialista, sem alterações.}
+
+\pendente{§1 A fonte: a Diretriz 2025 (DOI na referência), com 154 páginas. Diga
+que só o corpo foi usado (páginas 23 a 134, sem as partes pré-textuais e sem as
+referências) e por que uma fonte oficial única.}
+
+\pendente{§2 As perguntas. Geradas pelo Claude Opus 5.5 a partir da diretriz, em
+linguagem leiga, em cinco temas, cada uma com a resposta literal e o endereço do
+trecho (página, tipo, número). Um especialista validou o conjunto, sem alterações.
+Foram selecionadas 50, 10 por tema. Uma tabela pequena com os temas e um exemplo
+de pergunta ajuda o leitor.}
 
 \subsection{Escolha dos LLMs}
-\pendente{Qwen 2.5 7B, Llama 3.1 8B e Gemma 3 4B, via Ollama (Q4\_K\_M), no MacBook Air M5
-de 16 GB. Critérios e literatura: ver notas-para-o-artigo.md.}
 
-\subsection{Recuperação (RAG)}
-\pendente{529 trechos (parágrafos da mesma seção até passar de 1.000 caracteres; tabelas
-à parte), embeddings bge-m3 \cite{chen2024bgem3}, busca por similaridade de cosseno,
-4 trechos por pergunta \cite{lewis2020}.}
+\pendente{§1 Os critérios, definidos antes do experimento: pesos abertos, caber
+em 16 GB, suporte oficial a português, treinamento anterior à diretriz de 2025,
+contexto de pelo menos 8 mil tokens, sem modo de raciocínio. Uma tabela com os
+três modelos: parâmetros, contexto e licença (notas, seção ``Ambiente'').}
 
-\subsection{Prompts}
-Os três modelos recebem o mesmo prompt de sistema e as mesmas opções de geração
-(temperatura 0, \textit{seed} 42, contexto de 8.192 \textit{tokens}).
+\pendente{§2 A justificativa pela literatura: \cite{aguzzi2025} como motivação;
+uso dos mesmos modelos em \cite{park2026}, \cite{pingua2025},
+\cite{macabales2026} e \cite{severino2025}; Gemma 3 4B como o mais fraco em português médico
+\cite{dasilva2026}. Uma frase sobre os descartados (Mistral, Qwen3, MedGemma) e o motivo.}
+
+\subsection{Estratégia de uso dos LLMs}
+
+\pendente{§1 A recuperação. Divisão em trechos (parágrafos da mesma seção até
+passar de 1.000 caracteres; tabelas separadas, com a legenda), 529 trechos,
+embeddings do bge-m3 \cite{chen2024bgem3}, busca por similaridade de cosseno,
+4 trechos por pergunta.}
+
+\pendente{§2 Os prompts: \textit{zero-shot}, mesmo prompt de sistema para os três
+modelos (abaixo). Mostre também a mensagem do usuário sem e com RAG (itens
+6.1 e 7.1 do notebook).}
 
 \begin{footnotesize}
 \begin{verbatim}
@@ -114,66 +173,109 @@ leigas sobre pressão alta (hipertensão arterial) no Brasil.
 \end{verbatim}
 \end{footnotesize}
 
-\pendente{Mensagem do usuário sem RAG e com RAG (itens 6.1 e 7.1 do notebook).}
+\pendente{§3 A padronização para evitar viés: as mesmas opções nos três modelos
+(temperatura 0, \textit{top-k} 1, \textit{seed} 42, contexto de 8.192 tokens),
+sobrescrevendo os padrões de cada um. Mencione o ajuste do prompt com RAG: a
+primeira versão obrigava o modelo a dizer ``não encontrei'' e, por isso, foi
+trocada (o motivo está no item 7.1 do notebook).}
 
 \subsection{Baseline e métricas}
-\pendente{Baseline: o mesmo modelo sem RAG. Métrica principal: acurácia. Busca: Recall@4.
-Secundárias: latência e custo do juiz.}
+
+\pendente{§1 O baseline é o mesmo modelo sem RAG. Explique por que essa é a
+comparação justa: a única diferença entre as condições são os trechos.}
+
+\pendente{§2 As métricas. Principal: acurácia (proporção de respostas corretas
+segundo o juiz). Da busca: Recall@4, com a definição de trecho-gabarito.
+Secundárias: tempo de resposta e custo do juiz.}
 
 \subsection{Avaliação com LLM-juiz}
-\pendente{GPT-5.5 (versão 2026-04-23, raciocínio \textit{low}), de outra empresa,
-sem saber o modelo nem a condição; rótulo CORRETA ou INCORRETA em relação à referência
-\cite{zheng2023}. Prompt do juiz: item 8.1 do notebook.}
+
+\pendente{§1 O juiz e por que ele: GPT-5.5 (versão de 23/04/2026, raciocínio
+\textit{low}). Não foi o Claude, que gerou as perguntas, nem o Gemini, da mesma
+empresa do Gemma, para evitar a autopreferência \cite{zheng2023}. O juiz não
+sabe qual modelo respondeu nem se havia RAG.}
+
+\pendente{§2 O protocolo: uma resposta por chamada, comparada com a referência;
+rótulo CORRETA ou INCORRETA (a resposta traz a informação essencial sem
+contradizê-la); saída em JSON com racional, rótulo e certeza. Custo total:
+US\$ 2,98. Diga onde está o prompt completo (notebook, item 8.1).}
 
 % =====================================================================
 \section{Resultados e Discussão}
 \label{sec:resultados}
-% Diretriz: confrontar com o baseline e responder às perguntas de pesquisa.
+% Organize pelas perguntas de pesquisa. Cada figura precisa ser citada no texto
+% antes de aparecer. Se faltar espaço, as Figuras 3 e 4 são as primeiras a sair.
 
-\pendente{A busca trouxe o trecho-gabarito em 32 das 50 perguntas (Recall@4 de 64\%).}
+\pendente{§1 A busca: Recall@4 de 64\% (32 de 50). Por tema, de 30\%
+(classificação) a 90\% (medidas sem remédio). Explique o gabarito estrito: a
+diretriz repete informações em outros trechos.}
+
+\pendente{§2 P2, o efeito do RAG (Figura~\ref{fig:acuracia}): Qwen de 50\% para
+76\%, Llama de 32\% para 80\%, Gemma de 42\% para 64\%. O maior ganho foi do
+modelo mais fraco sem RAG, como em \cite{vollmer2026}.}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=.8\textwidth]{fig1_acuracia.png}
-\caption{Acurácia de cada modelo, sem e com RAG, nas 50 perguntas.}
+\caption{\pendente{Legenda: o que a figura mostra, em uma frase.}}
 \label{fig:acuracia}
 \end{figure}
 
-\pendente{P2: a Figura~\ref{fig:acuracia} mostra ...}
+\pendente{§3 Por tema (Figuras~\ref{fig:acertos-tema} e~\ref{fig:erros-tema}):
+o maior ganho foi em metas de tratamento; o menor foi em classificação, o tema
+com a busca mais fraca.}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{fig2_acertos_por_tema.png}
-\caption{Acertos por tema (10 perguntas cada), sem e com RAG.}
+\caption{\pendente{Legenda.}}
 \label{fig:acertos-tema}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{fig3_erros_por_tema.png}
-\caption{Erros por tema, sem e com RAG. O eixo vai de 10 a 0, para que a direita
-seja o melhor resultado, como na Figura~\ref{fig:acertos-tema}.}
+\caption{\pendente{Legenda. Avise que o eixo vai de 10 a 0.}}
 \label{fig:erros-tema}
 \end{figure}
+
+\pendente{§4 Perguntas que pioraram (Figura~\ref{fig:mudancas}): poucas (2 no
+Qwen, 2 no Llama, 5 no Gemma). Dê um ou dois exemplos do item 11 do notebook
+(01-21 no Llama, 03-14 no Gemma).}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{fig4_mudancas_por_tema.png}
-\caption{Perguntas que mudaram de resultado com o RAG, por tema.}
+\caption{\pendente{Legenda. Avise que o eixo vai de 10 a 0.}}
 \label{fig:mudancas}
 \end{figure}
 
-\pendente{P3: erros de busca e de geração (item 11 do notebook). P1: uso do critério de 2020.}
+\pendente{§5 P3, de onde vêm os erros com RAG. Uma tabela pequena: erro de busca
+e erro de geração por modelo (Qwen 6 e 6, Llama 5 e 5, Gemma 6 e 12). Comente
+que, mesmo com a busca falhando, os modelos acertaram 12 ou 13 das 18 perguntas.}
+
+\pendente{§6 P1, o critério antigo: sem RAG, os modelos quase não usaram a
+classificação de 2020. Quando erraram, misturaram ou inventaram faixas
+(exemplo: 01-06).}
+
+\pendente{§7 Uma ou duas frases: as quatro perguntas que nenhum modelo acertou
+pedem respostas com várias partes (02-09, 02-26, 02-28, 04-14). E o custo do
+RAG em tempo: quase o dobro.}
 
 % =====================================================================
 \section{Considerações Finais e Trabalhos Futuros}
 \label{sec:conclusao}
-% Diretriz: conclusões, limitações e trabalhos futuros.
 
-\pendente{Conclusões. Limitações: juiz LLM sem revisão de especialista; sem teste
-estatístico; 50 perguntas; sem erros de digitação \cite{cho2024typos}. Trabalhos futuros:
-revisão do juiz por especialista, teste de McNemar, busca híbrida com BM25, MedGemma
-\cite{medgemma}.}
+\pendente{§1 Conclusão: responda P1, P2 e P3 em uma frase cada.}
+
+\pendente{§2 Limitações: o juiz é um LLM e os rótulos dele não foram revistos
+por um especialista (exemplos: 01-06 e 01-09, em que foi permissivo, e 05-25,
+em que foi rigoroso); diferenças sem teste estatístico; só 50 perguntas;
+perguntas geradas por LLM e sem erros de digitação; modelos quantizados.}
+
+\pendente{§3 Trabalhos futuros: revisão dos rótulos do juiz por especialista
+(planilha já pronta), teste de McNemar, busca híbrida com BM25 \cite{vach2025},
+MedGemma (modelo do Google voltado à saúde).}
 
 % =====================================================================
 \bibliographystyle{sbc}

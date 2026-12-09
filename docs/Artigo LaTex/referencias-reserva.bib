@@ -1,0 +1,75 @@
+% Referências em RESERVA: levantadas no projeto, mas fora do artigo por enquanto.
+% Este arquivo NÃO é lido pelo LaTeX. Uso: quando o artigo estiver pronto, conferir se
+% algum trecho do texto fala de algo que um destes trabalhos sustenta; se sim, mover a
+% entrada para o referencias.bib e citar.
+%
+% singhal2025        -> LLMs respondendo perguntas médicas (Med-PaLM 2); serve à motivação.
+% es2024ragas        -> RAGAS, métricas de avaliação de RAG (fidelidade, relevância).
+% cho2024typos       -> robustez do RAG a erros de digitação; serve às limitações.
+% gonzaleztorres2024 -> geração automática de perguntas e respostas para avaliar RAG.
+% gershon2026        -> LLMs como juízes na avaliação clínica; serve ao protocolo do juiz.
+% you2026            -> LLMs explicando exames de saúde para leigos; serve à motivação.
+% medgemma           -> model card do MedGemma; serve aos trabalhos futuros.
+
+@inproceedings{es2024ragas,
+  author    = {Es, S. and others},
+  title     = {{RAGAS}: Automated Evaluation of Retrieval Augmented Generation},
+  booktitle = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations},
+  address   = {St. Julians},
+  publisher = {ACL},
+  year      = {2024}
+}
+
+@inproceedings{cho2024typos,
+  author    = {Cho, S. and others},
+  title     = {Typos that Broke the {RAG}'s Back: Genetic Attack on {RAG} Pipeline by Simulating Documents in the Wild via Low-level Perturbations},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2024},
+  address   = {Miami},
+  publisher = {ACL},
+  year      = {2024}
+}
+
+@inproceedings{gonzaleztorres2024,
+  author    = {González Torres, J. J. and others},
+  title     = {Automated Question-Answer Generation for Evaluating {RAG}-based Chatbots},
+  booktitle = {Proceedings of the First Workshop on Patient-Oriented Language Processing (CL4Health) @ LREC-COLING 2024},
+  address   = {Torino},
+  pages     = {204--214},
+  year      = {2024}
+}
+
+@article{singhal2025,
+  author  = {Singhal, K. and others},
+  title   = {Toward expert-level medical question answering with large language models},
+  journal = {Nature Medicine},
+  volume  = {31},
+  pages   = {943--950},
+  year    = {2025},
+  doi     = {10.1038/s41591-024-03423-7}
+}
+
+@article{gershon2026,
+  author  = {Gershon, R. and others},
+  title   = {Large language models as judges for clinical generative {AI} evaluation},
+  journal = {npj Digital Medicine},
+  year    = {2026},
+  note    = {A COMPLETAR: volume, artigo e DOI}
+}
+
+@article{you2026,
+  author  = {You, J. and Shin, H.},
+  title   = {Large language models for interpretation of health checkup results},
+  journal = {npj Digital Medicine},
+  volume  = {9},
+  pages   = {565},
+  year    = {2026},
+  doi     = {10.1038/s41746-026-02467-y}
+}
+
+@misc{medgemma,
+  author       = {{Google}},
+  title        = {{MedGemma} 1 model card},
+  howpublished = {\url{https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1}},
+  note         = {Acesso em: 26 nov. 2026},
+  year         = {2025}
+}

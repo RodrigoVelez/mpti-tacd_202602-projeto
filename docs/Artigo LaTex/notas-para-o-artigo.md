@@ -200,3 +200,11 @@ na etapa do juiz.
 
 - Mantida como limitação (comentário do Prof. Alex na Tarefa 6). Referência levantada: Cho et al.
   (2024), "Typos that broke the RAG's back".
+
+### Pontos para conferir na avaliação final do artigo (08/12/2026)
+
+- Comentário do professor, para entrar nas limitações: os dados são sintéticos. Não existe dataset
+  nem benchmark de perguntas de leigos sobre a Diretriz 2025, e as perguntas foram geradas por um
+  modelo proprietário (Claude Opus 5.5).
+- Conferir se algum trecho do texto é sustentado por uma referência guardada em
+  `referencias-reserva.bib`; se for, mover a entrada para o `referencias.bib` e citar.

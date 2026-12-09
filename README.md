@@ -1,4 +1,4 @@
-# Perguntas e respostas sobre a Diretriz Brasileira de Hipertensão Arterial 2025: o impacto do RAG em modelos de linguagem abertos
+# Avaliação do Efeito do RAG em Modelos de Linguagem Abertos ao Responder Dúvidas sobre Hipertensão com Base na Diretriz Brasileira de 2025
 
 Projeto final da disciplina Tópicos Avançados em Ciência de Dados (PLN), Mestrado Profissional em Tecnologia da Informação, IFPB, período 2026.2.
 

@@ -1,8 +1,9 @@
 % Referências do artigo (estilo sbc.bst: citação [Autor Ano] e lista em ordem alfabética).
 % Só aparecem na lista as entradas citadas no texto com \cite{apelido}.
-% Entradas marcadas com "A COMPLETAR" ainda precisam de volume, número, páginas e DOI.
+% Entradas com "A COMPLETAR" ainda precisam de volume, número, páginas e DOI.
+% Outras referências levantadas e guardadas para depois: referencias-reserva.bib.
 
-% ---------- Diretrizes ----------
+% ---------- Diretrizes e dados sobre hipertensão ----------
 @article{brandao2025,
   author  = {Brandão, A. A. and others},
   title   = {Diretriz Brasileira de Hipertensão Arterial -- 2025},
@@ -35,7 +36,7 @@
   year    = {2018}
 }
 
-% ---------- RAG e avaliação ----------
+% ---------- RAG, embeddings e LLM-juiz ----------
 @inproceedings{lewis2020,
   author    = {Lewis, P. and others},
   title     = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
@@ -61,45 +62,7 @@
   year      = {2023}
 }
 
-@inproceedings{es2024ragas,
-  author    = {Es, S. and others},
-  title     = {{RAGAS}: Automated Evaluation of Retrieval Augmented Generation},
-  booktitle = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations},
-  address   = {St. Julians},
-  publisher = {ACL},
-  year      = {2024}
-}
-
-@inproceedings{cho2024typos,
-  author    = {Cho, S. and others},
-  title     = {Typos that Broke the {RAG}'s Back: Genetic Attack on {RAG} Pipeline by Simulating Documents in the Wild via Low-level Perturbations},
-  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2024},
-  address   = {Miami},
-  publisher = {ACL},
-  year      = {2024}
-}
-
-@inproceedings{gonzaleztorres2024,
-  author    = {González Torres, J. J. and others},
-  title     = {Automated Question-Answer Generation for Evaluating {RAG}-based Chatbots},
-  booktitle = {Proceedings of the First Workshop on Patient-Oriented Language Processing (CL4Health) @ LREC-COLING 2024},
-  address   = {Torino},
-  pages     = {204--214},
-  year      = {2024}
-}
-
-% ---------- LLMs em saúde e diretrizes clínicas ----------
-@article{aguzzi2025,
-  author  = {Aguzzi, G. and others},
-  title   = {{RAG}-enhanced open {SLMs} for hypertension management chatbots},
-  journal = {Journal of Medical Systems},
-  volume  = {49},
-  number  = {1},
-  pages   = {159},
-  year    = {2025},
-  doi     = {10.1007/s10916-025-02297-7}
-}
-
+% ---------- RAG em diretrizes clínicas ----------
 @article{kresevic2024,
   author  = {Kresevic, S. and others},
   title   = {Optimization of hepatological clinical guidelines interpretation by large language models: a retrieval augmented generation-based framework},
@@ -118,35 +81,18 @@
   doi     = {10.1007/s00062-025-01562-z}
 }
 
-@article{singhal2025,
-  author  = {Singhal, K. and others},
-  title   = {Toward expert-level medical question answering with large language models},
-  journal = {Nature Medicine},
-  volume  = {31},
-  pages   = {943--950},
+% ---------- Escolha dos LLMs (motivação e literatura da seleção dos modelos) ----------
+@article{aguzzi2025,
+  author  = {Aguzzi, G. and others},
+  title   = {{RAG}-enhanced open {SLMs} for hypertension management chatbots},
+  journal = {Journal of Medical Systems},
+  volume  = {49},
+  number  = {1},
+  pages   = {159},
   year    = {2025},
-  doi     = {10.1038/s41591-024-03423-7}
+  doi     = {10.1007/s10916-025-02297-7}
 }
 
-@article{gershon2026,
-  author  = {Gershon, R. and others},
-  title   = {Large language models as judges for clinical generative {AI} evaluation},
-  journal = {npj Digital Medicine},
-  year    = {2026},
-  note    = {A COMPLETAR: volume, artigo e DOI}
-}
-
-@article{you2026,
-  author  = {You, J. and Shin, H.},
-  title   = {Large language models for interpretation of health checkup results},
-  journal = {npj Digital Medicine},
-  volume  = {9},
-  pages   = {565},
-  year    = {2026},
-  doi     = {10.1038/s41746-026-02467-y}
-}
-
-% ---------- Escolha dos modelos (levantados no Consensus; A COMPLETAR volume, páginas e DOI) ----------
 @article{park2026,
   author  = {Park, C. M. and others},
   title   = {Can Small Open-Source Language Models With Retrieval-Augmented Generation Match {GPT-4} Performance in Breast Cancer Clinical Decision Support?},
@@ -188,13 +134,4 @@
   title   = {A Self-Controlled Benchmark of Retrieval-Augmented Generation for Large Language Models on Clinical Guideline Questions},
   journal = {Diagnostics},
   year    = {2026}
-}
-
-% ---------- Modelos e ferramentas ----------
-@misc{medgemma,
-  author       = {{Google}},
-  title        = {{MedGemma} 1 model card},
-  howpublished = {\url{https://developers.google.com/health-ai-developer-foundations/medgemma/model-card-v1}},
-  note         = {Acesso em: 26 nov. 2026},
-  year         = {2025}
 }
