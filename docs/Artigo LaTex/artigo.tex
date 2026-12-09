@@ -1,0 +1,182 @@
+% =====================================================================
+% Artigo curto da Tarefa 10 (Tópicos Avançados em CD - PLN, PPGTI/IFPB)
+% Modelo SBC: até 6 páginas de conteúdo + 1 página só de referências.
+%
+% Arquivos desta pasta:
+%   artigo.tex        -> ESTE arquivo: o texto do artigo (o único que você edita)
+%   referencias.bib   -> as referências; cite no texto com \cite{apelido}
+%   sbc-template.sty  -> visual do modelo SBC (não editar)
+%   sbc.bst           -> formato das referências [Autor Ano] (não editar)
+% As figuras vêm direto do notebook (data/resultados/figuras), sem cópia.
+% No VS Code: salvar (Cmd+S) gera o PDF; Cmd+Option+V abre a visualização.
+% =====================================================================
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}          % hifenização correta de palavras acentuadas
+\usepackage[brazil]{babel}
+\usepackage{graphicx,url}
+
+% Onde o LaTeX procura as figuras: a pasta que o notebook (item 12) preenche
+\graphicspath{{../../data/resultados/figuras/}}
+
+% Marca de texto pendente: aparece em itálico entre colchetes no PDF.
+% Procure por \pendente para achar o que falta escrever.
+\newcommand{\pendente}[1]{\textit{[#1]}}
+
+\sloppy
+
+\title{Perguntas e respostas sobre a Diretriz Brasileira de Hipertensão
+  Arterial 2025: o impacto do RAG em modelos de linguagem abertos}
+
+\author{Rodrigo de Queiroz Gonçalves Velez\inst{1}, Damires Souza\inst{1}, Alex Cunha\inst{1}}
+
+\address{Programa de Pós-Graduação em Tecnologia da Informação (PPGTI)\\
+  Instituto Federal da Paraíba (IFPB) -- João Pessoa, PB -- Brasil
+  \email{\pendente{e-mails}}
+}
+
+\begin{document}
+
+\maketitle
+
+% O modelo SBC pede o abstract (inglês) e o resumo (português), até 10 linhas cada,
+% na primeira página: problema, objetivo, método, principais resultados e contribuição.
+\begin{abstract}
+  \pendente{Abstract in English (up to 10 lines).}
+\end{abstract}
+
+\begin{resumo}
+  \pendente{Resumo em português (até 10 linhas): problema, objetivo, método,
+  principais resultados e contribuição.}
+\end{resumo}
+
+% =====================================================================
+\section{Introdução}
+\label{sec:introducao}
+% Diretriz da disciplina: (a) motivação, (b) definição do problema em duas ou três
+% frases ou como pergunta, (c) proposta de solução.
+
+\pendente{Motivação: hipertensão no Brasil \cite{malta2018}; a Diretriz 2025
+\cite{brandao2025} substituiu a de 2020 \cite{barroso2021} e mudou a classificação;
+leigos usam LLMs para tirar dúvidas, mas o conhecimento deles fica congelado no treinamento.}
+
+\pendente{Problema: perguntas de pesquisa P1, P2 e P3.}
+
+\pendente{Proposta: RAG sobre a Diretriz 2025 com três LLMs abertos e locais.}
+
+% =====================================================================
+\section{Trabalhos Relacionados}
+\label{sec:relacionados}
+% Diretriz: alguns trabalhos associados e o diferencial deste.
+
+% O estilo SBC já escreve o autor na citação: \cite{aguzzi2025} vira [Aguzzi et al. 2025].
+% Por isso, escreva "Em \cite{aguzzi2025}, ..." e não "Aguzzi et al. \cite{aguzzi2025}".
+\pendente{\cite{kresevic2024}; \cite{aguzzi2025}; \cite{vach2025}; \cite{vollmer2026};
+diferencial: diretriz brasileira de 2025, perguntas leigas em português, modelos locais.}
+
+% =====================================================================
+\section{Metodologia}
+\label{sec:metodologia}
+% Diretriz: fontes de dados, escolha dos LLMs, estratégia de uso (prompts e RAG),
+% arquitetura, baseline, métricas e protocolo do LLM-juiz.
+
+\subsection{Dados e conjunto de teste}
+\pendente{Diretriz 2025 (154 páginas; corpo usado: páginas 23 a 134). 50 perguntas
+leigas (10 por tema) geradas por LLM com resposta literal da diretriz e validadas por
+especialista, sem alterações.}
+
+\subsection{Escolha dos LLMs}
+\pendente{Qwen 2.5 7B, Llama 3.1 8B e Gemma 3 4B, via Ollama (Q4\_K\_M), no MacBook Air M5
+de 16 GB. Critérios e literatura: ver notas-para-o-artigo.md.}
+
+\subsection{Recuperação (RAG)}
+\pendente{529 trechos (parágrafos da mesma seção até passar de 1.000 caracteres; tabelas
+à parte), embeddings bge-m3 \cite{chen2024bgem3}, busca por similaridade de cosseno,
+4 trechos por pergunta \cite{lewis2020}.}
+
+\subsection{Prompts}
+Os três modelos recebem o mesmo prompt de sistema e as mesmas opções de geração
+(temperatura 0, \textit{seed} 42, contexto de 8.192 \textit{tokens}).
+
+\begin{footnotesize}
+\begin{verbatim}
+### PAPEL
+Você é um assistente de saúde que responde dúvidas de pessoas
+leigas sobre pressão alta (hipertensão arterial) no Brasil.
+
+### REGRAS
+- Responda em português do Brasil, com linguagem simples.
+- Responda de forma direta, em no máximo 4 frases.
+- Inclua os valores e números que respondem à pergunta, com as unidades
+  (por exemplo, mmHg).
+\end{verbatim}
+\end{footnotesize}
+
+\pendente{Mensagem do usuário sem RAG e com RAG (itens 6.1 e 7.1 do notebook).}
+
+\subsection{Baseline e métricas}
+\pendente{Baseline: o mesmo modelo sem RAG. Métrica principal: acurácia. Busca: Recall@4.
+Secundárias: latência e custo do juiz.}
+
+\subsection{Avaliação com LLM-juiz}
+\pendente{GPT-5.5 (versão 2026-04-23, raciocínio \textit{low}), de outra empresa,
+sem saber o modelo nem a condição; rótulo CORRETA ou INCORRETA em relação à referência
+\cite{zheng2023}. Prompt do juiz: item 8.1 do notebook.}
+
+% =====================================================================
+\section{Resultados e Discussão}
+\label{sec:resultados}
+% Diretriz: confrontar com o baseline e responder às perguntas de pesquisa.
+
+\pendente{A busca trouxe o trecho-gabarito em 32 das 50 perguntas (Recall@4 de 64\%).}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.8\textwidth]{fig1_acuracia.png}
+\caption{Acurácia de cada modelo, sem e com RAG, nas 50 perguntas.}
+\label{fig:acuracia}
+\end{figure}
+
+\pendente{P2: a Figura~\ref{fig:acuracia} mostra ...}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig2_acertos_por_tema.png}
+\caption{Acertos por tema (10 perguntas cada), sem e com RAG.}
+\label{fig:acertos-tema}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig3_erros_por_tema.png}
+\caption{Erros por tema, sem e com RAG. O eixo vai de 10 a 0, para que a direita
+seja o melhor resultado, como na Figura~\ref{fig:acertos-tema}.}
+\label{fig:erros-tema}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig4_mudancas_por_tema.png}
+\caption{Perguntas que mudaram de resultado com o RAG, por tema.}
+\label{fig:mudancas}
+\end{figure}
+
+\pendente{P3: erros de busca e de geração (item 11 do notebook). P1: uso do critério de 2020.}
+
+% =====================================================================
+\section{Considerações Finais e Trabalhos Futuros}
+\label{sec:conclusao}
+% Diretriz: conclusões, limitações e trabalhos futuros.
+
+\pendente{Conclusões. Limitações: juiz LLM sem revisão de especialista; sem teste
+estatístico; 50 perguntas; sem erros de digitação \cite{cho2024typos}. Trabalhos futuros:
+revisão do juiz por especialista, teste de McNemar, busca híbrida com BM25, MedGemma
+\cite{medgemma}.}
+
+% =====================================================================
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

@@ -1,0 +1,25 @@
+{
+  // Artigo em LaTeX (docs/Artigo LaTex): onde a extensão LaTeX Workshop grava o que gera ao salvar.
+  //   pdf/   -> o artigo.pdf (versionado no Git) e o .synctex.gz (ligação texto <-> PDF)
+  //   build/ -> os arquivos temporários da compilação (ignorados pelo Git)
+  "latex-workshop.latex.outDir": "%DIR%/pdf",
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (pdf/ e build/)", "tools": ["latexmk"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-outdir=%OUTDIR%",
+        "-auxdir=%DIR%/build",
+        "%DOC%"
+      ],
+      "env": {}
+    }
+  ]
+}

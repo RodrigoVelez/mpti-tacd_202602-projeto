@@ -225,3 +225,19 @@ __marimo__/
 # Arquivos de trabalho com o Claude (não versionar)
 /CLAUDE.md
 /docs/handoff/
+
+# LaTeX: arquivos gerados na compilação do artigo
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+.DS_Store
+
+# Artigo: temporários em build/; em pdf/ só o PDF vai para o Git
+docs/Artigo LaTex/build/
+docs/Artigo LaTex/pdf/*
+!docs/Artigo LaTex/pdf/*.pdf

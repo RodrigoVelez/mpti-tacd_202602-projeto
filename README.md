@@ -369,9 +369,12 @@ rm -rf ~/.ollama        # apaga os modelos baixados
 - [x] Proposta do projeto (Tarefa 6)
 - [x] Script de geração do conjunto de teste
 - [x] Prompt com linguagem leiga, campo `resposta_leiga`, id e status no TXT e opção `--log-prompt` (16/11/2026)
-- [ ] Gerar as perguntas e validar com especialista em saúde
-- [ ] Selecionar as 50 perguntas finais
-- [ ] Pré-processamento e indexação da diretriz
-- [ ] Respostas dos modelos com e sem RAG
-- [ ] Avaliação e análise de erros
-- [ ] Artigo, notebook e apresentação (entrega em 10/12/2026, apresentação em 15/12/2026)
+- [x] Gerar as perguntas e validar com especialista em saúde (aprovadas sem alterações em 08/12/2026)
+- [x] Selecionar as 50 perguntas finais
+- [x] Pré-processamento e indexação da diretriz (529 trechos, bge-m3, Recall@4 de 64%)
+- [x] Respostas dos modelos com e sem RAG (300 respostas)
+- [x] Avaliação pelo juiz (GPT-5.5) e análise de erros
+- [x] Notebook completo, com tabelas e figuras em `data/resultados/`
+- [ ] Artigo e apresentação (entrega em 10/12/2026, apresentação em 15/12/2026)
+
+Ficam para trabalhos futuros: a revisão dos rótulos do juiz por um especialista (planilha `data/resultados/revisao_juiz.csv`) e o teste de McNemar.
