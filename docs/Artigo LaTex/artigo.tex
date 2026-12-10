@@ -17,7 +17,10 @@
 \usepackage[T1]{fontenc}          % hifenização correta de palavras acentuadas
 \usepackage[brazil]{babel}
 \usepackage{graphicx,url}
-\usepackage[section]{placeins}   % impede que uma figura "fuja" para depois da seção seguinte
+\usepackage[section]{placeins}    % impede que uma figura "fuja" para depois da seção seguinte
+\usepackage{float}                % [H]: tabela fixa no lugar exato do código, sem flutuar
+\usepackage{tikz}                 % figura da arquitetura, desenhada no próprio artigo
+\usetikzlibrary{positioning,fit,arrows.meta}
 
 % Onde o LaTeX procura as figuras: a pasta que o notebook (item 12) preenche
 \graphicspath{{../../data/resultados/figuras/}}
@@ -42,62 +45,60 @@
 
 \maketitle
 
-% ---------------------------------------------------------------------
-% COMO USAR ESTE ROTEIRO
-% Cada \pendente{...} diz o que escrever naquele parágrafo (§). Escreva o seu
-% texto no lugar dele. Os números entre parênteses são os resultados do notebook.
-% Orçamento de espaço (6 páginas): Introdução 0,75 | Relacionados 0,5 |
-% Metodologia 2 | Resultados 2,25 (com figuras) | Considerações 0,5.
-% ---------------------------------------------------------------------
-
-% Abstract e resumo: até 10 linhas cada, na primeira página. Escreva o resumo
-% primeiro e traduza para o abstract no fim, quando o texto estiver fechado.
 \begin{abstract}
-  \pendente{Tradução do resumo para o inglês.}
+  The 2025 Brazilian Guideline on Arterial Hypertension brought new
+  classification criteria and treatment targets, but open large language
+  models (LLMs) were trained before it was published. This work measures how
+  much retrieval-augmented generation (RAG) improves the answers of these
+  models to lay questions about hypertension. A set of 50 questions, generated
+  from the guideline and validated by a specialist, was answered by three LLMs
+  running locally (Qwen 2.5 7B, Llama 3.1 8B and Gemma 3 4B), without and with
+  RAG, and GPT-5.5 graded each answer as a judge. With RAG, accuracy rose from
+  50\% to 76\% for Qwen, from 32\% to 80\% for Llama and from 42\% to 64\% for
+  Gemma. Of the 40 wrong answers with RAG, 23 came from generation failures,
+  with the right passage already in the context. RAG helped all three models,
+  but both retrieval and the use of the retrieved context still need to improve.
 \end{abstract}
 
 \begin{resumo}
-  \pendente{1 frase: o problema (diretriz nova, LLMs treinados antes dela).
-  1 frase: o objetivo. 1--2 frases: o método (50 perguntas leigas validadas,
-  3 LLMs locais, sem e com RAG, juiz GPT-5.5). 1--2 frases: os resultados com
-  números (acurácia de cada modelo sem e com RAG). 1 frase: a principal conclusão.}
+  A Diretriz Brasileira de Hipertensão Arterial de 2025 trouxe novos critérios
+  de classificação e novas metas de tratamento, além de novas recomendações,
+  mas os modelos de linguagem (LLMs) abertos foram treinados antes desta liberação. 
+  Este trabalho mede quanto a geração aumentada por recuperação (RAG) melhora as respostas 
+  desses modelos em relação às dúvidas sobre hipertensão. Um conjunto de 50 perguntas, geradas a partir da
+  diretriz e validadas por um especialista, foi respondido por três LLMs
+  executados localmente (Qwen 2.5 7B, Llama 3.1 8B e Gemma 3 4B), sem e com RAG,
+  e o GPT-5.5 avaliou cada resposta como juiz. Com RAG, a acurácia subiu de 50\%
+  para 76\% no Qwen, de 32\% para 80\% no Llama e de 42\% para 64\% no Gemma.
+  Das 40 respostas erradas com RAG, 23 vieram de falhas na geração, com o trecho
+  certo já no contexto. O RAG ajudou os três modelos, mas a busca e o uso dos
+  trechos recuperados ainda precisam melhorar.
 \end{resumo}
 
-% =====================================================================
+% ======================================================================================================
+
 \section{Introdução}
 \label{sec:introducao}
 
-A hipertensão arterial é uma das doenças mais comuns no Brasil e um
-grande fator de risco para infarto, acidente vascular cerebral e
-doença renal \cite{brandao2025}. Na Pesquisa Nacional de Saúde de 2013, feita pelo IBGE 
-em parceria com o Ministério da Saúde e a Fiocruz, que entrevistou e mediu a pressão de 
-mais de 60 mil adultos, 32,3\% deles tinham pressão igual ou acima de 140/90~mmHg ou
-usavam remédio para pressão \cite{malta2018}. 
-Em 2025, uma nova Diretriz Brasileira de Hipertensão Arterial \cite{brandao2025}, 
-feita pela Sociedade Brasileira de Cardiologia, Sociedade Brasileira de Hipertensão e 
-Sociedade Brasileira de Nefrologia, substituiu a de 2020 \cite{barroso2021}. Entre as 
-mudanças, uma que pode-se destacar é a faixa de 120 a 129~mmHg de sistólica e 80 a 84~mmHg de 
-diastólica, que antes era considerada normal, passou a ser chamada de pré-hipertensão. Uma 
-pressão de ``12 por 8'' agora não é mais normal.
+A hipertensão arterial é uma das doenças mais comuns no Brasil e um grande
+fator de risco para infarto, acidente vascular cerebral e doença renal
+\cite{brandao2025}. Na Pesquisa Nacional de Saúde de 2013, 32,3\% dos adultos
+tinham pressão de 140/90~mmHg ou mais ou usavam remédio para pressão
+\cite{malta2018}. A Diretriz Brasileira de Hipertensão Arterial de 2025
+\cite{brandao2025}, das sociedades brasileiras de Cardiologia, Hipertensão e
+Nefrologia, substituiu a de 2020 \cite{barroso2021} e passou a chamar de
+pré-hipertensão a faixa de 120 a 129 por 80 a 84~mmHg, antes normal.
 
-Modelos de linguagem de grande porte (LLMs) vêm sendo estudados para responder
-dúvidas de saúde, inclusive em \textit{chatbots} para pessoas com hipertensão
-\cite{aguzzi2025}. Um outro exemplo é o modelo Med-PaLM que foi testado e conseguiu 
-alcançar a nota de aprovação do exame de licenciamento médico dos Estados Unidos
-em questões simuladas \cite{singhal2023}. Algo importante neste cenário é o conhecimento desses modelos que 
-fica parado na data em que eles foram treinados. Um modelo treinado antes da diretriz de 2025 
-não a conhece e pode responder pelo critério antigo ou pior, inventar uma resposta que
-parece correta. A conhecida alucinação dos LLMs. Quem pergunta, em sua grande maioria, não  
-consegue perceber o erro.
-
-Uma técnica de conseguir as respostas certas sem ter a necessidade de treinar o modelo 
-novamente é a geração aumentada por recuperação (RAG, do inglês \textit{Retrieval-Augmented
-Generation}). Em resumo, antes de enviar a pergunta ao LLM, o sistema busca em uma fonte de 
-dados os trechos mais parecidos com a pergunta, deixando ela mais completa e os 
-envia ao modelo junto da pergunta \cite{lewis2020}. Isso torna a pergunta mais completa e 
-dá mais contexto aos modelos para responder melhor. A questão deste trabalho é quanto o 
-RAG sobre a Diretriz de 2025 melhora as respostas de LLMs abertos e pequenos a dúvidas sobre 
-hipertensão. Ela se desdobra em três perguntas:
+LLMs vêm sendo estudados para responder dúvidas de saúde, inclusive sobre
+hipertensão \cite{aguzzi2025}, e o Med-PaLM alcançou a nota de aprovação do
+exame médico dos Estados Unidos em questões simuladas \cite{singhal2023}. Mas o
+conhecimento deles para na data do treinamento. Um modelo anterior à diretriz de
+2025 pode usar o critério antigo ou inventar uma resposta plausível, e o leigo
+raramente percebe. A geração aumentada por recuperação (RAG) evita um novo
+treinamento, enviando ao modelo, junto com a pergunta, os trechos mais parecidos
+com ela, buscados numa fonte de dados \cite{lewis2020}. Este trabalho mede
+quanto o RAG sobre a Diretriz 2025 melhora as respostas de LLMs abertos e
+pequenos a dúvidas sobre hipertensão, por meio de três perguntas.
 
 \begin{itemize}
 \item[\textbf{P1}] Sem RAG, quanto os modelos acertam e quanto se apoiam no
@@ -107,224 +108,301 @@ hipertensão. Ela se desdobra em três perguntas:
   busca ou na geração?
 \end{itemize}
 
-O objetivo é medir o efeito do RAG sobre a Diretriz 2025 em três LLMs abertos
-que foram executados em um computador pessoal. São eles: Qwen 2.5 7B
-(família Qwen, da Alibaba), Llama 3.1 8B (família Llama, da Meta) e Gemma 3 4B
-(família Gemma, do Google). Para isso, foi montado um conjunto de 50 perguntas, 
-geradas pelo LLM Claude Opus 5.5 a partir da diretriz de 2025 e validadas por um especialista. 
-Cada modelo respondeu às perguntas sem e com RAG, e um LLM de outra empresa, o GPT-5.5 
-da OpenAI, julgou as 300 respostas comparando cada uma com a resposta de referência. 
-As contribuições são: o conjunto de perguntas validado pelo especialista, um \textit{pipeline} 
-reproduzível, entregue com o código e os dados, e uma análise que separa os erros de busca
-dos erros de geração.
+O Qwen 2.5 7B, o Llama 3.1 8B e o Gemma 3 4B, das famílias Qwen (Alibaba),
+Llama (Meta) e Gemma (Google), executados num computador pessoal, responderam
+sem e com RAG a 50 perguntas geradas pelo Claude Opus 5.5 e validadas por um
+especialista, e o GPT-5.5 julgou as 300 respostas. As contribuições são o
+conjunto de perguntas validado, um \textit{pipeline} reproduzível, com código e
+dados, e a separação entre erros de busca e de geração.
 
-% =====================================================================
+% ======================================================================================================
+
 \section{Trabalhos Relacionados}
 \label{sec:relacionados}
 % Lembrete: \cite{aguzzi2025} já vira [Aguzzi et al. 2025]. Escreva
 % "Em \cite{aguzzi2025}, ..." e não "Aguzzi et al. \cite{aguzzi2025}".
 
-\pendente{§1 O que é RAG, em duas frases \cite{lewis2020}.}
+Em \cite{kresevic2024}, o GPT-4 Turbo respondeu a 20 perguntas de especialistas
+sobre as recomendações europeias para hepatite C. A acurácia, julgada por dois
+hepatologistas, subiu de 43\% sem a diretriz para 99\% com ela inteira no
+contexto, o que só foi possível porque o modelo comercial tem uma janela de
+contexto grande.
 
-\pendente{§2 RAG em diretrizes clínicas: \cite{kresevic2024} (hepatite C; use
-os números da proposta da Tarefa 6) e \cite{vach2025} (diretriz alemã; a busca
-por palavras venceu a busca por vetores, e a maior parte dos erros veio da
-recuperação).}
+O trabalho mais próximo é \cite{aguzzi2025}, que avaliou oito modelos pequenos e
+abertos, entre eles o Gemma 3 e o Qwen 2.5, num \textit{chatbot} local em
+italiano para hipertensão, com cerca de 1.500 pares de perguntas e respostas. Em
+21 perguntas avaliadas por um LLM-juiz numa escala de 1 a 5, o maior ganho com
+RAG foi do Gemma 3 1B, de 3,48 para 4,52, cerca de 30\% a mais
+($p = 0{,}0006$). No Qwen 3 0,6B, que já respondia bem sem RAG, a diferença não
+foi significativa.
 
-\pendente{§3 O trabalho mais próximo: \cite{aguzzi2025}. Hipertensão, modelos
-pequenos e abertos rodando no computador local, em italiano. O maior ganho foi do Gemma 3.
-Acrescente \cite{vollmer2026}: o ganho do RAG se concentra nos modelos mais fracos.}
+Aqui, a diretriz é brasileira, em português, e posterior ao treinamento dos
+modelos. Ela também é longa demais para caber inteira no contexto de modelos
+pequenos, o que exige a busca por trechos, ao contrário de \cite{kresevic2024}.
+Além disso, cada resposta errada com RAG é classificada como erro de busca ou de
+geração.
 
-\pendente{§4 O diferencial deste trabalho: diretriz brasileira publicada depois
-do treinamento dos modelos, perguntas de leigos em português e separação entre
-erro de busca e erro de geração.}
+% ======================================================================================================
 
-% =====================================================================
 \section{Metodologia}
 \label{sec:metodologia}
-
-\pendente{§1 Visão geral em duas ou três frases. Apresente as etapas na ordem:
-(1) conjunto de teste, (2) divisão da diretriz em trechos e indexação,
-(3) respostas sem RAG, (4) respostas com RAG, (5) avaliação pelo juiz e
-análise. A diretriz da disciplina pede uma figura da arquitetura, com o texto
-explicando a figura.}
-
-% Figura da arquitetura: posso gerar uma figura com as etapas, se quiser.
-% \begin{figure}[!htb]
-% \centering
-% \includegraphics[width=\textwidth]{fig0_arquitetura.png}
-% \caption{...}
-% \label{fig:arquitetura}
-% \end{figure}
-
-\subsection{Dados e conjunto de teste}
-
-\pendente{§1 A fonte: a Diretriz 2025 (DOI na referência), com 154 páginas. Diga
-que só o corpo foi usado (páginas 23 a 134, sem as partes pré-textuais e sem as
-referências) e por que uma fonte oficial única.}
-
-\pendente{§2 As perguntas. Geradas pelo Claude Opus 5.5 a partir da diretriz, em
-linguagem leiga, em cinco temas, cada uma com a resposta literal e o endereço do
-trecho (página, tipo, número). Um especialista validou o conjunto, sem alterações.
-Foram selecionadas 50, 10 por tema. Uma tabela pequena com os temas e um exemplo
-de pergunta ajuda o leitor.}
-
-\subsection{Escolha dos LLMs}
-
-\pendente{§1 Os critérios, definidos antes do experimento: pesos abertos, caber
-em 16 GB, suporte oficial a português, treinamento anterior à diretriz de 2025,
-contexto de pelo menos 8 mil tokens, sem modo de raciocínio. Uma tabela com os
-três modelos: parâmetros, contexto e licença (notas, seção ``Ambiente'').}
-
-\pendente{§2 A justificativa pela literatura: \cite{aguzzi2025} como motivação;
-uso dos mesmos modelos em \cite{park2026}, \cite{pingua2025},
-\cite{macabales2026} e \cite{severino2025}; Gemma 3 4B como o mais fraco em português médico
-\cite{dasilva2026}. Uma frase sobre os descartados (Mistral, Qwen3, MedGemma) e o motivo.}
-
-\subsection{Estratégia de uso dos LLMs}
-
-\pendente{§1 A recuperação. Divisão em trechos (parágrafos da mesma seção até
-passar de 1.000 caracteres; tabelas separadas, com a legenda), 529 trechos,
-embeddings do bge-m3 \cite{chen2024bgem3}, busca por similaridade de cosseno,
-4 trechos por pergunta.}
-
-\pendente{§2 Os prompts: \textit{zero-shot}, mesmo prompt de sistema para os três
-modelos (abaixo). Mostre também a mensagem do usuário sem e com RAG (itens
-6.1 e 7.1 do notebook).}
-
-\begin{footnotesize}
-\begin{verbatim}
-### PAPEL
-Você é um assistente de saúde que responde dúvidas de pessoas
-leigas sobre pressão alta (hipertensão arterial) no Brasil.
-
-### REGRAS
-- Responda em português do Brasil, com linguagem simples.
-- Responda de forma direta, em no máximo 4 frases.
-- Inclua os valores e números que respondem à pergunta, com as unidades
-  (por exemplo, mmHg).
-\end{verbatim}
-\end{footnotesize}
-
-\pendente{§3 A padronização para evitar viés: as mesmas opções nos três modelos
-(temperatura 0, \textit{top-k} 1, \textit{seed} 42, contexto de 8.192 tokens),
-sobrescrevendo os padrões de cada um. Mencione o ajuste do prompt com RAG: a
-primeira versão obrigava o modelo a dizer ``não encontrei'' e, por isso, foi
-trocada (o motivo está no item 7.1 do notebook).}
-
-\subsection{Baseline e métricas}
-
-\pendente{§1 O baseline é o mesmo modelo sem RAG. Explique por que essa é a
-comparação justa: a única diferença entre as condições são os trechos.}
-
-\pendente{§2 As métricas. Principal: acurácia (proporção de respostas corretas
-segundo o juiz). Da busca: Recall@4, com a definição de trecho-gabarito.
-Secundárias: tempo de resposta e custo do juiz.}
-
-\pendente{§3 Como cada resposta errada com RAG foi classificada em erro de busca
-ou erro de geração, usando o mesmo trecho-gabarito do Recall@4, e o limite do
-critério (gabarito estrito). Tudo nas notas, seção ``Erro de busca e erro de geração''.}
-
-\subsection{Avaliação com LLM-juiz}
-
-\pendente{§1 O juiz e por que ele: GPT-5.5 (versão de 23/04/2026, raciocínio
-\textit{low}). Não foi o Claude, que gerou as perguntas, nem o Gemini, da mesma
-empresa do Gemma, para evitar a autopreferência \cite{zheng2023}. O juiz não
-sabe qual modelo respondeu nem se havia RAG.}
-
-\pendente{§2 O protocolo: uma resposta por chamada, comparada com a referência;
-rótulo CORRETA ou INCORRETA (a resposta traz a informação essencial sem
-contradizê-la); saída em JSON com racional, rótulo e certeza. Custo total:
-US\$ 2,98. Diga onde está o prompt completo (notebook, item 8.1).}
-
-% =====================================================================
-\section{Resultados e Discussão}
-\label{sec:resultados}
-% Organize pelas perguntas de pesquisa. Cada figura precisa ser citada no texto
-% antes de aparecer. Se faltar espaço, as Figuras 3 e 4 são as primeiras a sair
-% (a Figura 5 responde à P3 e deve ficar).
-
-\pendente{§1 A busca: Recall@4 de 64\% (32 de 50). Por tema, de 30\%
-(classificação) a 90\% (medidas sem remédio). Explique o gabarito estrito: a
-diretriz repete informações em outros trechos.}
-
-\pendente{§2 P2, o efeito do RAG (Figura~\ref{fig:acuracia}): Qwen de 50\% para
-76\%, Llama de 32\% para 80\%, Gemma de 42\% para 64\%. O maior ganho foi do
-modelo mais fraco sem RAG, como em \cite{vollmer2026}.}
+A Figura~\ref{fig:arquitetura} mostra as etapas do trabalho. O texto da diretriz
+foi extraído do PDF, numerado por página, parágrafo, tabela e linha, e enviado ao
+Claude Opus 5.5, da Anthropic, que gerou 150 perguntas em cinco temas
+(01-Classificação da pressão arterial, 02-Diagnóstico e medição, 03-Metas de
+tratamento, 04-Medidas sem remédio e 05-Situações especiais), cada uma com a
+resposta literal e o endereço do trecho que a contém. Foram selecionadas 50, dez
+por tema, e um especialista validou as perguntas e as respostas de referência
+quanto à relevância, à correção e ao endereço na diretriz. Depois, três LLMs
+responderam sem e com RAG, e um LLM-juiz avaliou as 300 respostas, base da
+acurácia e da análise de erros. A geração das perguntas foi feita por
+\textit{scripts} em Python, e as demais etapas, em um \textit{notebook}.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=.8\textwidth]{fig1_acuracia.png}
-\caption{\pendente{Legenda: o que a figura mostra, em uma frase.}}
+\scalebox{0.7}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    etapa/.style={draw=black!55, rounded corners=2pt, fill=black!4, align=center,
+                  text width=2.85cm, minimum height=1.05cm, inner sep=3pt},
+    fonte/.style={etapa, text width=1.7cm, fill=black!10},
+    seta/.style={-{Stealth[length=4pt]}, draw=black!70},
+    grupo/.style={draw=black!35, dashed, rounded corners=4pt, inner sep=6pt},
+    rotulo/.style={font=\scriptsize\itshape, text=black!60, anchor=south west, inner sep=1pt}
+  ]
+  % Conjunto de teste (scripts Python)
+  \node[etapa] (num) {Texto extraído do PDF\\e numerado (154 páginas)};
+  \node[etapa, right=0.45cm of num] (gera) {Claude Opus 5.5 gera\\150 perguntas, com resposta\\literal e endereço};
+  \node[etapa, right=0.45cm of gera] (sel) {50 perguntas (10 por tema)\\validadas por especialista};
+  % RAG (notebook)
+  \node[etapa, below=1.15cm of num] (tre) {Corpo da diretriz\\(p. 23 a 134) dividido\\em 529 trechos};
+  \node[etapa, right=0.45cm of tre] (emb) {Vetores dos trechos\\(bge-m3, índice numpy)};
+  \node[etapa, right=0.45cm of emb] (bus) {Busca dos 4 trechos mais\\parecidos com a pergunta};
+  % Respostas e avaliação (notebook)
+  \node[etapa, below=0.95cm of tre] (llm) {Qwen 2.5 7B, Llama 3.1 8B\\e Gemma 3 4B, sem e\\com RAG (300 respostas)};
+  \node[etapa, right=0.45cm of llm] (juiz) {LLM-juiz (GPT-5.5)\\compara cada resposta\\com a referência};
+  \node[etapa, right=0.45cm of juiz] (res) {Acurácia, Recall@4\\e erros de busca\\e de geração};
+  % Fonte
+  \node[fonte, left=0.6cm of tre] (pdf) {Diretriz 2025\\(PDF)};
+  % Setas
+  \draw[seta] (pdf.north) |- (num.west);
+  \draw[seta] (pdf) -- (tre);
+  \draw[seta] (num) -- (gera);  \draw[seta] (gera) -- (sel);
+  \draw[seta] (tre) -- (emb);   \draw[seta] (emb) -- (bus);
+  \draw[seta] (llm) -- (juiz);  \draw[seta] (juiz) -- (res);
+  \draw[seta] (bus.south) -- ++(0,-0.3) -| node[pos=0.3, below, font=\tiny] {trechos (com RAG)} (llm.north);
+  \draw[seta] (sel) -- node[right, font=\tiny] {perguntas} (bus);
+  % Grupos
+  \node[grupo, fit=(num)(gera)(sel)] (g1) {};
+  \node[rotulo] at (g1.north west) {Conjunto de teste (\textit{scripts} em Python)};
+  \node[grupo, fit=(tre)(emb)(bus)(llm)(juiz)(res)] (g2) {};
+  \node[rotulo] at (g2.north west) {RAG, respostas e avaliação (\textit{notebook})};
+\end{tikzpicture}%
+}
+\caption{Arquitetura do trabalho da pesquisa.}
+\label{fig:arquitetura}
+\end{figure}
+
+% ======================================================================================================
+
+\subsection{Dados e conjunto de teste}
+A diretriz \cite{brandao2025} tem 154 páginas. Para o RAG, foi usado só o corpo,
+da página 23 à 134, sem as partes pré-textuais e as referências. Ele foi dividido
+em 529 trechos. Os parágrafos de uma mesma seção foram agrupados até passar de
+1.000 caracteres, e cada tabela virou um trecho próprio, com a legenda, para
+facilitar a busca. A Tabela~\ref{tab:exemplo-pergunta} mostra um exemplo das
+perguntas geradas.
+
+\begin{table}[H]
+\centering
+\caption{Exemplo de item do conjunto de teste, sorteado entre as 50 perguntas.}
+\label{tab:exemplo-pergunta}
+\footnotesize
+\begin{tabular}{|p{2.9cm}|p{11.2cm}|}
+\hline
+\textbf{Campo} & \textbf{Conteúdo} \\ \hline
+Identificador & 04-15 \textit{(Pergunta 15 do tema 04)}\\ \hline
+Tema & Medidas sem remédio \\ \hline
+Pergunta & Quem tem pressão alta pode tomar café? Quantas xícaras por dia? \\ \hline
+Resposta literal & ``Assim, recomenda-se que o consumo de café seja moderado,
+  chegando até três a quatro xícaras/dia.'' \\ \hline
+Endereço na diretriz & Página 54, seção 6.3.5 (Outras Intervenções na Dieta),
+  parágrafo 7, linhas 3 a 5 \\ \hline
+\end{tabular}
+\end{table}
+
+% ======================================================================================================
+
+\subsection{Escolha dos LLMs}
+A escolha partiu de \cite{aguzzi2025}, em que, entre versões de 0,5B a 1,5B, o
+Gemma 3 foi o que mais ganhou com o RAG e o Qwen 3 já respondia bem sem ele.
+Aqui, as duas famílias foram levadas ao maior tamanho que roda num MacBook Air
+com 16 GB, e a elas se juntou o Llama 3.1 8B, o melhor modelo pequeno no
+Revalida, com 53,9\% de acerto \cite{severino2025}. Os três aparecem em outros
+estudos. O Llama 3 ou 3.1 8B foi usado com RAG sobre diretrizes de câncer de mama
+\cite{park2026} e de fibrilação atrial \cite{macabales2026}, o Qwen 2.5 7B ficou
+atrás dos demais modelos em \cite{pingua2025} e o Gemma 3 4B foi o mais fraco de
+sete modelos abertos no ENAMED 2026, com 47,47\% \cite{dasilva2026}.
+
+Os critérios, definidos antes do experimento, foram pesos abertos e execução
+local (privacidade e custo zero), suporte oficial ao português, contexto de pelo
+menos 8 mil \textit{tokens}, nenhum raciocínio por padrão e treinamento anterior
+à diretriz de 2025. Este último garante que a condição sem RAG mostre o que o
+modelo sabia (P1). Os três atendem a todos (Tabela~\ref{tab:modelos}). O Mistral 7B e
+o Meditron 7B ficaram de fora pelo português (o Meditron também pelo contexto de
+2 mil \textit{tokens}), e o MedGemma porque o fabricante não documenta esse
+suporte. Os vetores foram gerados pelo bge-m3 \cite{chen2024bgem3}, multilíngue,
+com até 8.192 \textit{tokens}, usado em \cite{vach2025} e um dos modelos de
+\textit{embeddings} mais baixados do Hugging Face.
+
+\begin{table}[H]
+\centering
+\caption{Modelos usados no experimento, nas versões do Ollama.}
+\label{tab:modelos}
+\footnotesize
+\begin{tabular}{|l|l|c|c|c|l|}
+\hline
+\textbf{Modelo} & \textbf{Empresa} & \textbf{Parâmetros} & \textbf{Contexto} & \textbf{Lançamento} & \textbf{Licença} \\ \hline
+Qwen 2.5 7B  & Alibaba & 7,6B & 32.768  & set/2024 & Apache 2.0 \\ \hline
+Llama 3.1 8B & Meta    & 8,0B & 131.072 & jul/2024 & Llama 3.1 Community \\ \hline
+Gemma 3 4B   & Google  & 3,9B & 131.072 & mar/2025 & Gemma Terms of Use \\ \hline
+bge-m3 (vetores) & BAAI & 0,57B & 8.192 & jan/2024 & MIT \\ \hline
+\end{tabular}
+\end{table}
+
+% ======================================================================================================
+
+\subsection{Estratégia de uso dos LLMs}
+O bge-m3 transformou cada trecho num vetor de 1.024 dimensões, e a busca devolve
+os quatro trechos com maior similaridade de cosseno com a pergunta. A busca é
+exata, numa matriz do NumPy. Com 529 vetores, ela é instantânea, e um banco de
+vetores (pgvector) só traria complexidade.
+
+Os modelos receberam as perguntas sem exemplos (\textit{zero-shot}) e com o
+mesmo prompt de sistema, no lugar do padrão de cada um, pedindo respostas em
+português simples, em até quatro frases, com valores e unidades. Sem RAG, a
+mensagem do usuário traz só a pergunta; com RAG, traz também os quatro trechos e
+pede que o modelo responda com base neles e, se não bastarem, com o próprio
+conhecimento. Os três rodaram com as mesmas configurações, com temperatura 0 (o
+Gemma 3 vem com 1), \textit{top-k} 1, \textit{top-p} 1, semente 42, contexto de
+8.192 \textit{tokens}, até 512 \textit{tokens} de resposta, quantização
+Q4\_K\_M e Ollama 0.40.21, no mesmo computador.
+
+% ======================================================================================================
+
+\subsection{Baseline e métricas}
+O \textit{baseline} é cada modelo respondendo sem RAG. As duas condições usam as
+mesmas perguntas, o mesmo prompt de sistema e as mesmas configurações; muda só a
+presença dos trechos e a instrução para usá-los. Assim, a condição sem RAG mostra
+o que o modelo já sabia (P1), e a diferença para a condição com RAG vem dos
+trechos (P2). Cada modelo é comparado com ele mesmo, e não com os outros.
+
+A métrica principal é a acurácia, a proporção das 50 respostas que o juiz
+considerou corretas, por modelo e condição. As secundárias são o tempo de
+resposta, sem o carregamento do modelo, e o custo do juiz. O trecho-gabarito, que
+contém a resposta literal e foi conferido pelo especialista, mede a busca pelo
+Recall@4 (perguntas com ele entre os quatro trechos devolvidos) e classifica cada
+resposta errada com RAG. Se ele não veio na busca, o erro é de busca. Se veio e o
+modelo errou mesmo assim, o erro é de geração.
+
+% ======================================================================================================
+
+\subsection{Avaliação com LLM-juiz}
+O juiz foi o GPT-5.5, da OpenAI, na versão de 23/04/2026, com raciocínio no
+nível \textit{low}. Como um LLM-juiz tende a favorecer textos parecidos com os
+seus \cite{zheng2023}, ele não podia ser o Claude, que gerou as perguntas, nem o
+Gemini, do mesmo fabricante do Gemma. O juiz também não sabia qual modelo
+escreveu a resposta nem se ela veio com ou sem RAG. A cada chamada, ele recebeu a
+pergunta, a resposta de referência e a do modelo, e deu o rótulo CORRETA quando a
+resposta trazia a informação da referência sem contradizê-la, ou INCORRETA
+quando ela faltava ou estava errada. O prompt manda julgar só pela referência,
+aceita valores equivalentes (``14 por 9'' e 140/90~mmHg) e traz quatro exemplos
+fictícios. A saída é um JSON com formato definido pelo \textit{pipeline}.
+
+% ======================================================================================================
+
+\section{Resultados e Discussão}
+\label{sec:resultados}
+
+A busca trouxe o trecho-gabarito entre os quatro trechos em 32 das 50 perguntas
+(Recall@4 de 64\%), em primeiro lugar em 14 delas e em segundo em 11, com
+variação de 30\% em classificação da pressão a 90\% em medidas sem remédio. O
+número é conservador, porque outro trecho com a mesma resposta conta como falha.
+
+Com RAG, a acurácia subiu nos três modelos (Figura~\ref{fig:acuracia}): o Qwen
+foi de 50\% para 76\%, o Llama de 32\% para 80\% e o Gemma de 42\% para 64\%. O
+Llama, que mais errava sem RAG, passou a ser o que mais acerta, no padrão de
+\cite{vollmer2026}, em que o ganho se concentra nos modelos que vão pior sem RAG.
+O Gemma, que teve o maior ganho em \cite{aguzzi2025}, teve aqui o menor, o que
+pode estar relacionado à extração do PDF, à divisão em trechos e à geração dos
+vetores. Por tema, o maior ganho foi em metas de tratamento (o Qwen foi de 2 para
+8 acertos em 10, e o Llama de 3 para 9), e o menor em classificação da pressão,
+onde a busca foi pior e o Qwen manteve 6 acertos.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.64\textwidth]{fig1_acuracia.png}
+\caption{Acurácia de cada modelo nas 50 perguntas, sem e com RAG.}
 \label{fig:acuracia}
 \end{figure}
 
-\pendente{§3 Por tema (Figuras~\ref{fig:acertos-tema} e~\ref{fig:erros-tema}):
-o maior ganho foi em metas de tratamento; o menor foi em classificação, o tema
-com a busca mais fraca.}
+Poucas perguntas pioraram com o RAG (Figura~\ref{fig:mudancas}): 2 no Qwen, 2 no
+Llama e 5 no Gemma, contra 15, 26 e 16 que melhoraram. Na pergunta 01-21, o
+Llama acertou sem RAG ao dizer que ``18 por 11'' já é hipertensão grave (a partir
+de 180/110~mmHg), mas, depois de ler a tabela de classificação, respondeu
+pré-hipertensão.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\textwidth]{fig2_acertos_por_tema.png}
-\caption{\pendente{Legenda.}}
-\label{fig:acertos-tema}
-\end{figure}
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=\textwidth]{fig3_erros_por_tema.png}
-\caption{\pendente{Legenda. Avise que o eixo vai de 10 a 0.}}
-\label{fig:erros-tema}
-\end{figure}
-
-\pendente{§4 Perguntas que pioraram (Figura~\ref{fig:mudancas}): poucas (2 no
-Qwen, 2 no Llama, 5 no Gemma). Dê um ou dois exemplos do item 11 do notebook
-(01-21 no Llama, 03-14 no Gemma).}
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=\textwidth]{fig4_mudancas_por_tema.png}
-\caption{\pendente{Legenda. Avise que o eixo vai de 10 a 0.}}
+\includegraphics[width=.64\textwidth]{fig4_mudancas_por_tema.png}
+\caption{Perguntas que mudaram de resultado com o RAG, por tema.}
 \label{fig:mudancas}
 \end{figure}
 
-\pendente{§5 P3, de onde vêm os erros com RAG (Figura~\ref{fig:origem-erros}).
-Defina erro de busca e erro de geração. Totais por modelo: Qwen 6 e 6, Llama 5 e 5,
-Gemma 6 e 12. Destaque os erros de busca do Qwen em classificação e os erros de
-geração do Gemma espalhados por todos os temas. Comente que, mesmo com a busca
-falhando, os modelos acertaram 12 ou 13 das 18 perguntas.}
+Das 40 respostas erradas com RAG, 17 (42,5\%) foram erros de busca e 23 (57,5\%)
+de geração (Figura~\ref{fig:origem-erros}). No Qwen e no Llama, os dois tipos
+aparecem na mesma proporção; no Gemma, dois terços são de geração, ou seja, o
+modelo recebeu o trecho certo e errou mesmo assim. Em \cite{vach2025}, com
+modelos grandes, 80\% dos erros vieram da recuperação.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\textwidth]{fig5_origem_erros_por_tema.png}
-\caption{\pendente{Legenda. Avise que o eixo vai de 10 a 0.}}
+\includegraphics[width=.64\textwidth]{fig5_origem_erros.png}
+\caption{Respostas erradas com RAG de cada modelo.}
 \label{fig:origem-erros}
 \end{figure}
 
-\pendente{§6 P1, o critério antigo: sem RAG, os modelos quase não usaram a
-classificação de 2020. Quando erraram, misturaram ou inventaram faixas
-(exemplo: 01-06).}
+Sem RAG, os modelos acertaram de 32\% a 50\% das perguntas (P1). Na 01-06, o Qwen
+e o Llama disseram que a pré-hipertensão vai de 120/80 a 129/80~mmHg, faixa que
+não existe em nenhuma das duas diretrizes. Quatro perguntas não foram acertadas
+por nenhum modelo, nem com RAG (02-09, 02-26, 02-28 e 04-14). O RAG também
+aumentou o tempo de resposta, que passou de 3,0 para 6,6 segundos no Qwen, de 4,5 para 7,7
+no Llama e de 3,3 para 5,8 no Gemma.
 
-\pendente{§7 Uma ou duas frases: as quatro perguntas que nenhum modelo acertou
-pedem respostas com várias partes (02-09, 02-26, 02-28, 04-14). E o custo do
-RAG em tempo: quase o dobro.}
+% ======================================================================================================
 
-% =====================================================================
 \section{Considerações Finais e Trabalhos Futuros}
 \label{sec:conclusao}
 
-\pendente{§1 Conclusão: responda P1, P2 e P3 em uma frase cada.}
+O RAG sobre a Diretriz 2025 melhorou os três LLMs. Sem RAG, eles acertaram de
+32\% a 50\% e, ao errar, inventaram ou misturaram faixas de valores (P1). Com
+RAG, a acurácia subiu de 22 a 48 pontos percentuais, mais no modelo que mais
+errava (P2), e a maioria dos erros restantes foi de geração, sobretudo no Gemma
+3 4B (P3). Para modelos pequenos num computador comum, vale melhorar a extração
+dos dados e a busca e escolher um modelo que use bem os trechos.
 
-\pendente{§2 Limitações: o juiz é um LLM e os rótulos dele não foram revistos
-por um especialista (exemplos: 01-06 e 01-09, em que foi permissivo, e 05-25,
-em que foi rigoroso); diferenças sem teste estatístico; só 50 perguntas;
-perguntas geradas por LLM e sem erros de digitação; modelos quantizados.}
+As perguntas são sintéticas, pois não há um conjunto público de perguntas de
+leigos sobre a diretriz de 2025, e foram geradas por um modelo proprietário, o
+Claude Opus 5.5, sem os erros de digitação e as nuances de perguntas reais. Os
+rótulos do juiz, também um LLM, não foram revistos por um especialista, e ele às
+vezes aceitou uma faixa de pressão errada ou recusou uma resposta plausível. Não
+houve teste estatístico, e são só 50 perguntas. Ficam como trabalhos futuros uma
+extração melhor da diretriz, a revisão dos rótulos por um especialista,
+perguntas escritas por pessoas reais e o MedGemma, se o suporte ao português for
+confirmado.
 
-\pendente{§3 Trabalhos futuros: revisão dos rótulos do juiz por especialista
-(planilha já pronta), teste de McNemar, busca híbrida com BM25 \cite{vach2025},
-MedGemma (modelo do Google voltado à saúde).}
+% ======================================================================================================
 
-% =====================================================================
 \bibliographystyle{sbc}
 \bibliography{referencias}
 
