@@ -17,6 +17,7 @@
 \usepackage[T1]{fontenc}          % hifenização correta de palavras acentuadas
 \usepackage[brazil]{babel}
 \usepackage{graphicx,url}
+\usepackage[section]{placeins}   % impede que uma figura "fuja" para depois da seção seguinte
 
 % Onde o LaTeX procura as figuras: a pasta que o notebook (item 12) preenche
 \graphicspath{{../../data/resultados/figuras/}}
@@ -34,7 +35,7 @@
 
 \address{Programa de Pós-Graduação em Tecnologia da Informação (PPGTI)\\
   Instituto Federal da Paraíba (IFPB) -- João Pessoa, PB -- Brasil
-  \email{\pendente{e-mails}}
+  \email{{rodrigo.velez@academico.ifpb.edu.br, damires@ifpb.edu.br, alex@ifpb.edu.br}}
 }
 
 \begin{document}
@@ -66,24 +67,56 @@
 \section{Introdução}
 \label{sec:introducao}
 
-\pendente{§1 Motivação. A hipertensão no Brasil (prevalência em
-\cite{malta2018}). A Diretriz 2025 \cite{brandao2025} substituiu a de 2020
-\cite{barroso2021} e mudou a classificação: o ``12 por 8'' deixou de ser normal.}
+A hipertensão arterial é uma das doenças mais comuns no Brasil e um
+grande fator de risco para infarto, acidente vascular cerebral e
+doença renal \cite{brandao2025}. Na Pesquisa Nacional de Saúde de 2013, feita pelo IBGE 
+em parceria com o Ministério da Saúde e a Fiocruz, que entrevistou e mediu a pressão de 
+mais de 60 mil adultos, 32,3\% deles tinham pressão igual ou acima de 140/90~mmHg ou
+usavam remédio para pressão \cite{malta2018}. 
+Em 2025, uma nova Diretriz Brasileira de Hipertensão Arterial \cite{brandao2025}, 
+feita pela Sociedade Brasileira de Cardiologia, Sociedade Brasileira de Hipertensão e 
+Sociedade Brasileira de Nefrologia, substituiu a de 2020 \cite{barroso2021}. Entre as 
+mudanças, uma que pode-se destacar é a faixa de 120 a 129~mmHg de sistólica e 80 a 84~mmHg de 
+diastólica, que antes era considerada normal, passou a ser chamada de pré-hipertensão. Uma 
+pressão de ``12 por 8'' agora não é mais normal.
 
-\pendente{§2 O risco. Leigos usam LLMs para tirar dúvidas de saúde. O
-conhecimento do modelo para na data do treinamento: ele pode responder pelo
-critério antigo ou inventar. Cite \cite{aguzzi2025}, que estudou chatbots
-com LLMs para hipertensos.}
+Modelos de linguagem de grande porte (LLMs) vêm sendo estudados para responder
+dúvidas de saúde, inclusive em \textit{chatbots} para pessoas com hipertensão
+\cite{aguzzi2025}. Um outro exemplo é o modelo Med-PaLM que foi testado e conseguiu 
+alcançar a nota de aprovação do exame de licenciamento médico dos Estados Unidos
+em questões simuladas \cite{singhal2023}. Algo importante neste cenário é o conhecimento desses modelos que 
+fica parado na data em que eles foram treinados. Um modelo treinado antes da diretriz de 2025 
+não a conhece e pode responder pelo critério antigo ou pior, inventar uma resposta que
+parece correta. A conhecida alucinação dos LLMs. Quem pergunta, em sua grande maioria, não  
+consegue perceber o erro.
 
-\pendente{§3 O problema, em duas ou três frases ou como pergunta: quanto o RAG
-sobre a Diretriz 2025 melhora as respostas de LLMs abertos e pequenos a
-perguntas de leigos? Liste P1, P2 e P3 (estão na visão geral do notebook).}
+Uma técnica de conseguir as respostas certas sem ter a necessidade de treinar o modelo 
+novamente é a geração aumentada por recuperação (RAG, do inglês \textit{Retrieval-Augmented
+Generation}). Em resumo, antes de enviar a pergunta ao LLM, o sistema busca em uma fonte de 
+dados os trechos mais parecidos com a pergunta, deixando ela mais completa e os 
+envia ao modelo junto da pergunta \cite{lewis2020}. Isso torna a pergunta mais completa e 
+dá mais contexto aos modelos para responder melhor. A questão deste trabalho é quanto o 
+RAG sobre a Diretriz de 2025 melhora as respostas de LLMs abertos e pequenos a dúvidas sobre 
+hipertensão. Ela se desdobra em três perguntas:
 
-\pendente{§4 Objetivo e proposta. O objetivo geral em uma frase. O que foi
-feito: 50 perguntas validadas por especialista, três modelos rodando no
-computador local, sem e com RAG, avaliados por um LLM-juiz. Feche com as
-contribuições (o conjunto de perguntas, o pipeline reproduzível e a análise de
-onde o RAG erra).}
+\begin{itemize}
+\item[\textbf{P1}] Sem RAG, quanto os modelos acertam e quanto se apoiam no
+  critério antigo, da diretriz de 2020?
+\item[\textbf{P2}] Quanto o RAG aumenta a acurácia das respostas?
+\item[\textbf{P3}] Quando uma resposta com RAG está errada, a falha está na
+  busca ou na geração?
+\end{itemize}
+
+O objetivo é medir o efeito do RAG sobre a Diretriz 2025 em três LLMs abertos
+que foram executados em um computador pessoal. São eles: Qwen 2.5 7B
+(família Qwen, da Alibaba), Llama 3.1 8B (família Llama, da Meta) e Gemma 3 4B
+(família Gemma, do Google). Para isso, foi montado um conjunto de 50 perguntas, 
+geradas pelo LLM Claude Opus 5.5 a partir da diretriz de 2025 e validadas por um especialista. 
+Cada modelo respondeu às perguntas sem e com RAG, e um LLM de outra empresa, o GPT-5.5 
+da OpenAI, julgou as 300 respostas comparando cada uma com a resposta de referência. 
+As contribuições são: o conjunto de perguntas validado pelo especialista, um \textit{pipeline} 
+reproduzível, entregue com o código e os dados, e uma análise que separa os erros de busca
+dos erros de geração.
 
 % =====================================================================
 \section{Trabalhos Relacionados}
@@ -117,7 +150,7 @@ análise. A diretriz da disciplina pede uma figura da arquitetura, com o texto
 explicando a figura.}
 
 % Figura da arquitetura: posso gerar uma figura com as etapas, se quiser.
-% \begin{figure}[ht]
+% \begin{figure}[!htb]
 % \centering
 % \includegraphics[width=\textwidth]{fig0_arquitetura.png}
 % \caption{...}
@@ -188,6 +221,10 @@ comparação justa: a única diferença entre as condições são os trechos.}
 segundo o juiz). Da busca: Recall@4, com a definição de trecho-gabarito.
 Secundárias: tempo de resposta e custo do juiz.}
 
+\pendente{§3 Como cada resposta errada com RAG foi classificada em erro de busca
+ou erro de geração, usando o mesmo trecho-gabarito do Recall@4, e o limite do
+critério (gabarito estrito). Tudo nas notas, seção ``Erro de busca e erro de geração''.}
+
 \subsection{Avaliação com LLM-juiz}
 
 \pendente{§1 O juiz e por que ele: GPT-5.5 (versão de 23/04/2026, raciocínio
@@ -204,7 +241,8 @@ US\$ 2,98. Diga onde está o prompt completo (notebook, item 8.1).}
 \section{Resultados e Discussão}
 \label{sec:resultados}
 % Organize pelas perguntas de pesquisa. Cada figura precisa ser citada no texto
-% antes de aparecer. Se faltar espaço, as Figuras 3 e 4 são as primeiras a sair.
+% antes de aparecer. Se faltar espaço, as Figuras 3 e 4 são as primeiras a sair
+% (a Figura 5 responde à P3 e deve ficar).
 
 \pendente{§1 A busca: Recall@4 de 64\% (32 de 50). Por tema, de 30\%
 (classificação) a 90\% (medidas sem remédio). Explique o gabarito estrito: a
@@ -214,7 +252,7 @@ diretriz repete informações em outros trechos.}
 76\%, Llama de 32\% para 80\%, Gemma de 42\% para 64\%. O maior ganho foi do
 modelo mais fraco sem RAG, como em \cite{vollmer2026}.}
 
-\begin{figure}[ht]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=.8\textwidth]{fig1_acuracia.png}
 \caption{\pendente{Legenda: o que a figura mostra, em uma frase.}}
@@ -225,14 +263,14 @@ modelo mais fraco sem RAG, como em \cite{vollmer2026}.}
 o maior ganho foi em metas de tratamento; o menor foi em classificação, o tema
 com a busca mais fraca.}
 
-\begin{figure}[ht]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{fig2_acertos_por_tema.png}
 \caption{\pendente{Legenda.}}
 \label{fig:acertos-tema}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{fig3_erros_por_tema.png}
 \caption{\pendente{Legenda. Avise que o eixo vai de 10 a 0.}}
@@ -243,16 +281,25 @@ com a busca mais fraca.}
 Qwen, 2 no Llama, 5 no Gemma). Dê um ou dois exemplos do item 11 do notebook
 (01-21 no Llama, 03-14 no Gemma).}
 
-\begin{figure}[ht]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{fig4_mudancas_por_tema.png}
 \caption{\pendente{Legenda. Avise que o eixo vai de 10 a 0.}}
 \label{fig:mudancas}
 \end{figure}
 
-\pendente{§5 P3, de onde vêm os erros com RAG. Uma tabela pequena: erro de busca
-e erro de geração por modelo (Qwen 6 e 6, Llama 5 e 5, Gemma 6 e 12). Comente
-que, mesmo com a busca falhando, os modelos acertaram 12 ou 13 das 18 perguntas.}
+\pendente{§5 P3, de onde vêm os erros com RAG (Figura~\ref{fig:origem-erros}).
+Defina erro de busca e erro de geração. Totais por modelo: Qwen 6 e 6, Llama 5 e 5,
+Gemma 6 e 12. Destaque os erros de busca do Qwen em classificação e os erros de
+geração do Gemma espalhados por todos os temas. Comente que, mesmo com a busca
+falhando, os modelos acertaram 12 ou 13 das 18 perguntas.}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{fig5_origem_erros_por_tema.png}
+\caption{\pendente{Legenda. Avise que o eixo vai de 10 a 0.}}
+\label{fig:origem-erros}
+\end{figure}
 
 \pendente{§6 P1, o critério antigo: sem RAG, os modelos quase não usaram a
 classificação de 2020. Quando erraram, misturaram ou inventaram faixas

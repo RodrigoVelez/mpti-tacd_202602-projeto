@@ -201,6 +201,35 @@ na etapa do juiz.
 - Mantida como limitação (comentário do Prof. Alex na Tarefa 6). Referência levantada: Cho et al.
   (2024), "Typos that broke the RAG's back".
 
+### Erro de busca e erro de geração: como foram classificados (09/12/2026)
+
+Onde entra no artigo: Metodologia, logo depois da definição de Recall@4 (usa o mesmo
+trecho-gabarito), em duas ou três frases. Os números vão em Resultados, §5 (P3), com a Figura 5.
+
+A classificação é automática (notebook, item 11) e cruza duas informações:
+1. O juiz marcou a resposta com RAG como INCORRETA (item 8).
+2. A busca colocou o trecho-gabarito entre os 4 trechos enviados ao modelo (item 5.2).
+   - Evidência: o endereço na diretriz de onde saiu a resposta literal (página, tipo e número),
+     registrado na geração das perguntas e conferido pelo especialista.
+   - Trecho-gabarito: o trecho (entre os 529) que contém esse endereço (item 3.3).
+
+| Juiz | Trecho-gabarito entre os 4? | Classificação |
+|---|---|---|
+| INCORRETA | Não | Erro de busca: o modelo não recebeu a informação certa |
+| INCORRETA | Sim | Erro de geração: recebeu a informação certa e errou mesmo assim |
+| CORRETA | Não | Acerto com a busca falhando (12 ou 13 das 18 perguntas) |
+| CORRETA | Sim | Acerto com a busca certa |
+
+Resultados: Qwen 6 de busca e 6 de geração; Llama 5 e 5; Gemma 6 e 12.
+
+Limites a declarar:
+- Gabarito estrito: a diretriz repete informações (resumos de capítulo, quadros). A busca pode
+  trazer outro trecho com a mesma resposta e mesmo assim contar como erro de busca; parte dos
+  erros de busca pode ser erro de geração. Explica também os acertos com a busca "falhando".
+- O critério só sabe se o trecho estava disponível, não se o modelo o usou ou respondeu com o
+  que já sabia.
+- Depende do rótulo do juiz: se o juiz errou, a classificação herda o erro.
+
 ### Pontos para conferir na avaliação final do artigo (08/12/2026)
 
 - Comentário do professor, para entrar nas limitações: os dados são sintéticos. Não existe dataset
