@@ -93,11 +93,11 @@ flowchart TB
 
 Temas (30 perguntas cada, 150 no total, das quais pelo menos 12 sobre a nova classificação). Temas com menos perguntas que o pedido são completados, sem repetir as já existentes:
 
-- Classificação da pressão arterial e mudanças em relação a 2020
-- Diagnóstico e medição
-- Metas de tratamento
-- Medidas sem remédio
-- Situações especiais (idosos, gestantes, crianças, diabetes, doença renal e outras)
+- **Classificação da pressão arterial e mudanças em relação a 2020.** Em que faixa os números da pressão de uma pessoa se encaixam (normal, pré-hipertensão ou hipertensão estágio 1, 2 ou 3).
+- **Diagnóstico e medição.** Como medir a pressão do jeito certo (em casa, no consultório, com MAPA ou MRPA) e quando essas medidas confirmam que a pessoa tem hipertensão.
+- **Metas de tratamento.** Até qual valor a pressão deve baixar com o tratamento, de acordo com o perfil e o risco de cada paciente.
+- **Medidas sem remédio.** Mudanças no estilo de vida que ajudam a baixar a pressão, como reduzir o sal, perder peso, fazer exercício e moderar o álcool e o café.
+- **Situações especiais.** Como a hipertensão é tratada em grupos que pedem cuidados diferentes, como idosos, gestantes, crianças e pessoas com diabetes ou doença nos rins.
 
 Definição da localização:
 
